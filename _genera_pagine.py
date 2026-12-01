@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+# Genera le pagine statiche del sito Alpimotor con header e footer comuni.
+import pathlib, sys
+OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+
+TEL = "0121 500152"
+TEL_LINK = "+390121500152"
+EMAIL = "alpimotor@alpimotor.it"
+EMAIL_VEND = "andrea@alpimotor.it"
+INDIRIZZO = "Via Valpellice, 71"
+CITTA = "10060 San Secondo di Pinerolo (TO)"
+MAPS = "https://www.google.com/maps/search/?api=1&query=Alpimotor+Via+Valpellice+71+San+Secondo+di+Pinerolo"
+TODO = lambda t: f'<mark class="todo">{t}</mark>'
+
+MENU = [("index.html","Home"),("servizi.html","Servizi"),("promozioni.html","Promozioni"),
+        ("usato.html","Usato"),("news.html","News"),("contatti.html","Contatti")]
+
+ICONE = {
+ "chiave": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8a14 14 0 0 0-13 19L9 45a5 5 0 0 0 7 7l18-18a14 14 0 0 0 19-13l-8 4-6-6 4-8a14 14 0 0 0-3 0z"/></svg>',
+ "spunta": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="50" rx="5"/><path d="M24 8v6h16V8"/><path d="M22 36l7 7 14-15"/></svg>',
+ "auto": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40v-8l6-12a5 5 0 0 1 4-3h28a5 5 0 0 1 4 3l6 12v8a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z"/><path d="M8 32h48"/><circle cx="19" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></svg>',
+ "gomma": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="10"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg>',
+ "scudo": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M32 6l20 8v16c0 13-9 23-20 28C21 53 12 43 12 30V14z"/><path d="M23 32l6 6 12-13" stroke-linecap="round"/></svg>',
+ "euro": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M46 16a20 20 0 1 0 0 32"/><path d="M12 28h26M12 36h26"/></svg>',
+ "flotta": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44v-6l4-8a4 4 0 0 1 3-2h18a4 4 0 0 1 3 2l4 8v6z"/><path d="M28 28l3-6a4 4 0 0 1 3-2h18a4 4 0 0 1 3 2l4 8v6H40"/><circle cx="12" cy="45" r="4"/><circle cx="28" cy="45" r="4"/></svg>',
+ "vernice": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h36v14H10z"/><path d="M46 19h8v14H30v8"/><rect x="25" y="41" width="10" height="16" rx="2"/></svg>',
+}
+
+def head(titolo, descr, pagina):
+    nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h==pagina else ""}>{t}</a></li>' for h,t in MENU)
+    return f'''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo}</title>
+<meta name="description" content="{descr}">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="info">
+    <span>Tel. <a href="tel:{TEL_LINK}">{TEL}</a></span>
+    <span><a href="{MAPS}">{INDIRIZZO}, San Secondo di Pinerolo</a></span>
+  </div>
+  <span class="orario-oggi">Officina lun-ven 8-12 / 14-18</span>
+</div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Alpimotor, torna alla Home">
+    <span class="marchio">ALPI<span>MOTOR</span></span>
+  </a>
+  <button class="hamburger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu"><ul>{nav}<li class="cta"><a href="contatti.html#prenota">Prenota</a></li></ul></nav>
+</div></header>
+<main>
+'''
+
+FOOT = f'''</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <h3>Alpimotor S.r.l.</h3>
+    <p>Service Volkswagen, Centro Revisioni e vendita auto nuove e usate multimarca.</p>
+    <p>{INDIRIZZO}<br>{CITTA}<br><a href="{MAPS}">Apri in Google Maps</a></p>
+  </div>
+  <div>
+    <h3>Contatti</h3>
+    <ul>
+      <li>Tel. <a href="tel:{TEL_LINK}">{TEL}</a></li>
+      <li>Service: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      <li>Vendite: <a href="mailto:{EMAIL_VEND}">{EMAIL_VEND}</a></li>
+      <li><a href="contatti.html#prenota">Prenota tagliando o revisione</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Orari</h3>
+    <ul>
+      <li>Officina: lun-ven 8:00-12:00 / 14:00-18:00</li>
+      <li>Revisioni: lun-sab, su prenotazione</li>
+      <li>Vendite: lun-sab</li>
+      <li><a href="contatti.html#orari">Tutti gli orari</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Pagine</h3>
+    <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="privacy.html">Privacy</a></li></ul>
+  </div>
+  <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; P.IVA {TODO("P.IVA da inserire")} &middot; Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
+'''
+
+def testata(titolo, sotto):
+    return f'<section class="testata"><div class="wrap"><h1>{titolo}</h1><p>{sotto}</p></div></section>\n'
+
+def card(ico, titolo, testo, link=None, etichetta=None):
+    l = f'<a class="link" href="{link}">{etichetta} &rarr;</a>' if link else ""
+    return f'<article class="card"><div class="ico">{ICONE[ico]}</div><div class="corpo"><h3>{titolo}</h3>{testo}{l}</div></article>'
+
+CTA = f'''<section class="band blu cta-band"><div class="wrap">
+  <div><h2>Ti serve un tagliando o la revisione?</h2><p>Chiamaci o mandaci una richiesta: ti richiamiamo noi per fissare giorno e ora.</p></div>
+  <div class="btns" style="margin:0"><a class="btn arancio" href="contatti.html#prenota">Prenota online</a><a class="btn bianco" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
+</div></section>
+'''
+
+ORARI = '''<div class="orari">
+  <div class="orario"><h3>Officina e Service</h3><table>
+    <tr><td>Lunedì - Venerdì</td><td>8:00-12:00<br>14:00-18:00</td></tr>
+    <tr><td>Sabato e domenica</td><td>Chiuso</td></tr></table></div>
+  <div class="orario"><h3>Centro Revisioni</h3><table>
+    <tr><td>Lunedì - Venerdì</td><td>9:00-12:00<br>14:30-18:00</td></tr>
+    <tr><td>Sabato</td><td>9:00-12:00<br>15:00-18:00</td></tr>
+    <tr><td>Domenica</td><td>Chiuso</td></tr></table>
+    <p class="nota">Solo su prenotazione</p></div>
+  <div class="orario"><h3>Vendite</h3><table>
+    <tr><td>Lunedì - Venerdì</td><td>8:30-12:30<br>14:30-18:30</td></tr>
+    <tr><td>Sabato</td><td>8:30-12:30<br>15:00-18:30</td></tr>
+    <tr><td>Domenica</td><td>Chiuso</td></tr></table></div>
+</div>'''
+
+# scena alpina disegnata: fa da sfondo finché non c'è la foto, e resta sotto la foto
+SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123562"/><stop offset="1" stop-color="#3f78b8"/></linearGradient>
+<linearGradient id="neve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdff0"/></linearGradient></defs>
+<rect width="1600" height="700" fill="url(#cielo)"/>
+<circle cx="1320" cy="150" r="60" fill="#ffb066" opacity=".9"/>
+<path d="M0 470 L260 300 L420 400 L600 250 L760 380 L980 140 L1100 260 L1250 200 L1420 330 L1600 260 V700 H0Z" fill="#7fa3cf"/>
+<path d="M980 140 L1040 205 L1010 200 L985 230 L955 195 L930 205Z" fill="url(#neve)"/>
+<path d="M600 250 L650 300 L625 296 L600 320 L580 295 L560 300Z" fill="url(#neve)"/>
+<path d="M0 540 L200 430 L380 500 L560 400 L760 480 L940 380 L1140 470 L1340 390 L1600 470 V700 H0Z" fill="#4f7fb5"/>
+<path d="M0 610 Q400 520 800 580 T1600 560 V700 H0Z" fill="#2b5c93"/>
+<g fill="#1C4E8B"><rect x="1080" y="520" width="40" height="50"/><path d="M1076 522 L1100 500 L1124 522Z"/><rect x="1130" y="505" width="18" height="70"/><path d="M1127 507 L1139 480 L1151 507Z"/><rect x="1155" y="530" width="50" height="40"/><path d="M1150 532 L1180 512 L1210 532Z"/><rect x="1215" y="540" width="34" height="30"/></g>
+<path d="M0 640 Q400 600 800 640 T1600 630 V700 H0Z" fill="#163e6e"/>
+<path d="M0 668 Q400 640 800 668 T1600 660" stroke="#ffb066" stroke-width="4" fill="none" stroke-dasharray="30 22"/>
+</svg>'''
+
+pagine = {}
+
+pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo",
+  "Alpimotor a San Secondo di Pinerolo (TO): centro ufficiale Service Volkswagen, centro revisioni e vendita auto nuove e usate multimarca da oltre 35 anni.", "index.html") + f'''
+<section class="hero">
+  {SCENA}
+  <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <h1>La tua auto in buone mani, nel Pinerolese</h1>
+    <p>Service ufficiale Volkswagen, centro revisioni e auto nuove e usate. Da oltre 35 anni a San Secondo di Pinerolo, con una famiglia che ci mette la faccia.</p>
+    <div class="btns">
+      <a class="btn arancio" href="contatti.html#prenota">Prenota tagliando o revisione</a>
+      <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="rapidi">
+    <div><div class="et">Telefono</div><a class="val" href="tel:{TEL_LINK}">{TEL}</a></div>
+    <div><div class="et">Dove siamo</div><a class="val" href="{MAPS}">{INDIRIZZO}</a></div>
+    <div><div class="et">Officina</div><span class="val">Lun-ven 8-12 / 14-18</span></div>
+    <div><div class="et">Revisioni</div><span class="val">Anche il sabato, su prenotazione</span></div>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Cosa facciamo</h2>
+  <p class="lead">Tre reparti sotto lo stesso tetto: porti l'auto una volta sola e pensiamo noi al resto.</p>
+  <div class="grid" style="margin-top:2rem">
+    {card("chiave","Service Volkswagen","<p>Tagliandi secondo il piano Volkswagen, diagnosi con strumenti originali, ricambi originali e interventi in garanzia. Seguiamo anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
+    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, con controllo preliminare. Se serve una riparazione la facciamo subito in officina, senza girare tra più posti.</p>","servizi.html#revisioni","Come funziona")}
+    {card("auto","Auto nuove e usate","<p>Volkswagen nuove e usato multimarca selezionato, con permuta della tua auto e finanziamento su misura.</p>","usato.html","Guarda l'usato")}
+  </div>
+</div></section>
+
+<section class="band grigio"><div class="wrap due">
+  <div>
+    <h2>Da oltre 35 anni al vostro servizio</h2>
+    <p>Alpimotor è un'azienda di famiglia. Siamo in 12 e ci conosciamo per nome, come molti dei nostri clienti: c'è chi ci porta l'auto da tre generazioni.</p>
+    <p>Vendita, officina, revisione, garanzie e finanziamenti si fanno qui, con le stesse persone. Ti diciamo cosa serve davvero alla tua auto, quanto costa prima di iniziare e quando sarà pronta.</p>
+    <div class="btns"><a class="btn arancio" href="contatti.html">Vieni a trovarci</a></div>
+  </div>
+  <div class="cifre">
+    <div class="cifra"><b>35+</b><span>anni di attività</span></div>
+    <div class="cifra"><b>12</b><span>persone in squadra</span></div>
+    <div class="cifra"><b>3</b><span>reparti: Service, Revisioni, Vendite</span></div>
+    <div class="cifra"><b>1</b><span>solo posto per tutta la tua auto</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="orari"><div class="wrap">
+  <h2>Orari</h2>
+  {ORARI}
+</div></section>
+{CTA}''' + FOOT
+
+pagine["servizi.html"] = head("Servizi | Alpimotor", "Service Volkswagen, centro revisioni, carrozzeria, pneumatici, vendita, flotte aziendali e finanziamenti ad Alpimotor, San Secondo di Pinerolo.", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
+<section class="band" id="service"><div class="wrap">
+  <h2>Officina e Service</h2>
+  <div class="grid">
+    {card("chiave","Service Volkswagen","<p>Centro ufficiale: tagliandi secondo il piano di manutenzione Volkswagen, aggiornamenti software, richiami e interventi in garanzia.</p><ul><li>Diagnosi con strumenti ufficiali</li><li>Ricambi e lubrificanti originali</li><li>Timbro e registrazione del tagliando</li></ul>")}
+    {card("auto","Assistenza multimarca","<p>Facciamo manutenzione e riparazioni anche sulle auto di altre marche: tagliandi, freni, distribuzione, climatizzatore e diagnosi elettronica.</p>")}
+    {card("gomma","Pneumatici","<p>Cambio stagionale, equilibratura, convergenza e vendita di pneumatici delle principali marche. Ti facciamo un preventivo prima di montare.</p>")}
+    {card("vernice","Carrozzeria","<p>Ripristino di carrozzeria e verniciatura con ricambi originali, anche per sinistri.</p>")}
+    {card("scudo","Ricambi e accessori originali","<p>Ricambi e accessori originali Volkswagen, ordinati e montati da noi: barre, ganci traino, tappetini, catene e molto altro.</p>")}
+  </div>
+</div></section>
+
+<section class="band grigio" id="revisioni"><div class="wrap due">
+  <div>
+    <h2>Centro Revisioni</h2>
+    <p>Facciamo la revisione ministeriale in sede, su prenotazione, anche il sabato mattina e pomeriggio.</p>
+    <p>Prima della prova controlliamo i punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare lo facciamo in officina, così eviti di tornare.</p>
+    <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota la revisione</a></div>
+  </div>
+  <div class="orario">
+    <h3>Ogni quanto va fatta</h3>
+    <table>
+      <tr><td>Auto nuova</td><td>dopo 4 anni</td></tr>
+      <tr><td>Poi</td><td>ogni 2 anni</td></tr>
+      <tr><td>Scadenza</td><td>entro il mese</td></tr>
+    </table>
+    <p class="piccolo" style="margin-top:.6rem">Vale per le autovetture (Codice della Strada, art. 80). La revisione va fatta entro la fine del mese in cui scade.</p>
+  </div>
+</div></section>
+
+<section class="band" id="vendite"><div class="wrap">
+  <h2>Vendita e servizi finanziari</h2>
+  <div class="grid">
+    {card("auto","Auto nuove Volkswagen","<p>Ti aiutiamo a scegliere il modello e l'allestimento giusti e ti seguiamo fino alla consegna.</p>")}
+    {card("spunta","Usato multimarca","<p>Auto usate controllate in officina prima della vendita, con garanzia.</p>","usato.html","Vedi l'usato")}
+    {card("euro","Finanziamenti e permute","<p>Valutiamo la tua auto in permuta e prepariamo un finanziamento su misura, con rata e costi chiari prima di firmare.</p>")}
+    {card("flotta","Flotte aziendali","<p>Per aziende e partite IVA: acquisto e manutenzione programmata di più veicoli, con un referente unico.</p>")}
+  </div>
+</div></section>
+{CTA}''' + FOOT
+
+pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni in corso sul Service Volkswagen e sulle revisioni da Alpimotor, San Secondo di Pinerolo.","promozioni.html") + testata("Promozioni Service","Le offerte del momento su tagliandi, pneumatici e revisioni.") + f'''
+<section class="band"><div class="wrap">
+  <div class="grid">
+    {card("gomma","Cambio gomme invernali",f"<p>{TODO('Descrizione e prezzo della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
+    {card("chiave","Tagliando Volkswagen",f"<p>{TODO('Descrizione e prezzo della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
+    {card("spunta","Revisione",f"<p>{TODO('Descrizione della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
+  </div>
+  <p class="piccolo" style="margin-top:1.5rem">Le promozioni valgono fino alla data indicata. Per i dettagli chiedi in accettazione.</p>
+</div></section>
+{CTA}''' + FOOT
+
+pagine["usato.html"] = head("Auto usate | Alpimotor","Auto usate multimarca controllate e garantite ad Alpimotor, San Secondo di Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate","Usato multimarca controllato nella nostra officina prima della vendita.") + f'''
+<section class="band"><div class="wrap due">
+  <div>
+    <h2>Le auto disponibili</h2>
+    <p>Il nostro parco usato cambia ogni settimana. Trovi tutte le auto disponibili, con foto e prezzi, qui:</p>
+    <div class="btns"><a class="btn arancio" href="#">{TODO("Link al parco usato da inserire")}</a></div>
+    <p style="margin-top:1.5rem">Cerchi un modello preciso che non vedi? Dicci cosa ti serve e lo cerchiamo noi.</p>
+    <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="mailto:{EMAIL_VEND}?subject=Ricerca%20auto%20usata">Scrivi alle vendite</a></div>
+  </div>
+  <div class="grid">
+    {card("spunta","Controllata in officina","<p>Ogni auto passa dalla nostra officina prima di essere consegnata.</p>")}
+    {card("scudo","Con garanzia","<p>Le auto vendute a privati hanno la garanzia di legge, con estensioni a richiesta.</p>")}
+    {card("euro","Permuta e finanziamento","<p>Valutiamo la tua auto e ti proponiamo una rata su misura.</p>")}
+  </div>
+</div></section>
+{CTA}''' + FOOT
+
+pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratici su revisione, gomme invernali e manutenzione dalla squadra di Alpimotor.","news.html") + testata("News e approfondimenti","Consigli pratici per la tua auto, spiegati in modo semplice.") + f'''
+<section class="band"><div class="wrap">
+  <div class="grid">
+    {card("gomma","Gomme invernali: quando montarle","<p class='data'>Novembre 2026</p><p>Le date dell'obbligo in Piemonte e cosa conviene sapere sulle gomme quattro stagioni.</p>","news-gomme-invernali.html","Leggi")}
+    {card("spunta","Revisione auto: scadenze e cosa si controlla","<p class='data'>Novembre 2026</p><p>Ogni quanto va fatta, cosa succede se la salti e come prepararti per passarla al primo colpo.</p>","news-revisione.html","Leggi")}
+  </div>
+</div></section>
+''' + FOOT
+
+pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | Alpimotor","Obbligo di gomme invernali o catene in Piemonte dal 15 novembre al 15 aprile: cosa sapere.","news.html") + testata("Gomme invernali: quando montarle","Le regole in breve e qualche consiglio dalla nostra officina.") + f'''
+<section class="band"><div class="wrap"><div class="articolo">
+  <p class="data">Novembre 2026</p>
+  <h2>Le date</h2>
+  <p>Su gran parte delle strade del Piemonte, comprese molte della Città metropolitana di Torino, dal <strong>15 novembre al 15 aprile</strong> bisogna avere gomme invernali montate oppure catene a bordo. Le date precise e le strade interessate le decidono gli enti proprietari delle strade con le loro ordinanze, quindi conviene controllare i cartelli sul percorso.</p>
+  <p>Chi monta le gomme invernali ha un mese di margine: si possono montare dal 15 ottobre e tenere fino al 15 maggio.</p>
+  <h2>Gomme invernali o quattro stagioni?</h2>
+  <p>Le quattro stagioni con la marcatura M+S e il simbolo della montagna con il fiocco di neve valgono come invernali. Per chi sale spesso in valle o in montagna, una gomma invernale vera resta la scelta più sicura su neve e ghiaccio.</p>
+  <h2>I nostri consigli</h2>
+  <ul>
+    <li>Controlla il battistrada: sotto i 4 mm una gomma invernale perde molta presa sulla neve.</li>
+    <li>Guarda la data di produzione sul fianco (le 4 cifre DOT): dopo 5-6 anni la mescola si indurisce.</li>
+    <li>Le gomme estive che smonti le possiamo tenere noi in deposito fino alla primavera.</li>
+  </ul>
+  <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota il cambio gomme</a></div>
+</div></div></section>
+''' + FOOT
+
+pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alpimotor","Ogni quanto si fa la revisione dell'auto, cosa si controlla e come prepararsi.","news.html") + testata("Revisione auto: scadenze e cosa si controlla","Tutto quello che serve sapere prima di prenotare.") + f'''
+<section class="band"><div class="wrap"><div class="articolo">
+  <p class="data">Novembre 2026</p>
+  <h2>Ogni quanto va fatta</h2>
+  <p>Per le autovetture la prima revisione si fa <strong>4 anni dopo l'immatricolazione</strong>, poi <strong>ogni 2 anni</strong>. La scadenza cade nel mese dell'immatricolazione o dell'ultima revisione, e c'è tempo fino all'ultimo giorno di quel mese.</p>
+  <h2>Se la salti</h2>
+  <p>Circolare con la revisione scaduta comporta una multa e la sospensione dell'auto dalla circolazione finché non viene revisionata. In caso di incidente può anche complicare il rapporto con l'assicurazione.</p>
+  <h2>Cosa si controlla</h2>
+  <ul>
+    <li>Freni, sterzo e sospensioni</li>
+    <li>Luci, specchi, tergicristalli e clacson</li>
+    <li>Pneumatici e cerchi</li>
+    <li>Emissioni allo scarico</li>
+    <li>Telaio, carrozzeria e dati del libretto</li>
+  </ul>
+  <h2>Come arrivare preparati</h2>
+  <p>Porta il libretto di circolazione e controlla che tutte le lampadine funzionino: è il motivo più comune di esito "ripetere". Da noi facciamo un controllo prima della prova e, se serve, sistemiamo subito in officina.</p>
+  <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota la revisione</a></div>
+</div></div></section>
+''' + FOOT
+
+pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo. Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Chiamaci, scrivici o passa a trovarci in Via Valpellice.") + f'''
+<section class="band"><div class="wrap">
+  <div class="rapidi" style="margin-top:0">
+    <div><div class="et">Telefono</div><a class="val" href="tel:{TEL_LINK}">{TEL}</a></div>
+    <div><div class="et">Service e officina</div><a class="val" href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><div class="et">Vendite (interno 3)</div><a class="val" href="mailto:{EMAIL_VEND}">{EMAIL_VEND}</a></div>
+    <div><div class="et">Indirizzo</div><a class="val" href="{MAPS}">{INDIRIZZO}, {CITTA}</a></div>
+  </div>
+</div></section>
+
+<section class="band grigio" id="prenota"><div class="wrap due" style="align-items:start">
+  <div>
+    <h2>Prenota tagliando o revisione</h2>
+    <p>Compila il modulo: si apre una email già scritta da inviare a noi. Ti richiamiamo per confermare giorno e ora.</p>
+    <p>Preferisci telefonare? Chiama il <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> negli orari dell'officina.</p>
+  </div>
+  <form class="prenota" data-email="{EMAIL}">
+    <label for="servizio">Cosa ti serve
+      <select id="servizio" name="servizio">
+        <option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option><option>Altro</option>
+      </select></label>
+    <div class="riga">
+      <label for="nome">Nome e cognome<input id="nome" name="nome" required autocomplete="name"></label>
+      <label for="telefono">Telefono<input id="telefono" name="telefono" type="tel" required autocomplete="tel"></label>
+    </div>
+    <div class="riga">
+      <label for="auto">Auto e targa<input id="auto" name="auto" placeholder="Es. Golf, AB123CD"></label>
+      <label for="giorno">Giorno preferito<input id="giorno" name="giorno" type="date"></label>
+    </div>
+    <label for="note">Note<textarea id="note" name="note" rows="3"></textarea></label>
+    <p class="piccolo">I dati servono solo a ricontattarti per l'appuntamento. <a href="privacy.html">Informativa privacy</a></p>
+    <button class="btn arancio" type="submit">Prepara la richiesta</button>
+    <p class="esito piccolo" hidden>Si è aperto il tuo programma di posta: controlla e premi Invia. Se non si apre, chiamaci al {TEL}.</p>
+  </form>
+</div></section>
+
+<section class="band" id="orari"><div class="wrap">
+  <h2>Orari</h2>
+  {ORARI}
+</div></section>
+''' + FOOT
+
+pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sito Alpimotor.","") + testata("Informativa privacy","Come trattiamo i dati di chi visita il sito.") + f'''
+<section class="band"><div class="wrap"><div class="articolo">
+  <p>Titolare del trattamento: Alpimotor S.r.l., {INDIRIZZO}, {CITTA}, P.IVA {TODO("da inserire")}, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <h2>Cookie</h2>
+  <p>Questo sito non usa cookie di profilazione né strumenti di statistica di terze parti. I caratteri sono ospitati sul sito stesso, senza collegamenti a servizi esterni.</p>
+  <h2>Richieste di prenotazione</h2>
+  <p>Il modulo di prenotazione non salva nulla sul sito: prepara una email che invii tu dal tuo programma di posta. I dati che ci mandi (nome, telefono, auto e targa) li usiamo solo per rispondere e fissare l'appuntamento, e li conserviamo per il tempo necessario a gestire la richiesta e il servizio.</p>
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati scrivendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.</p>
+  <p class="piccolo">{TODO("Testo da far verificare al consulente privacy")}</p>
+</div></div></section>
+''' + FOOT
+
+pagine["404.html"] = head("Pagina non trovata | Alpimotor","","") + testata("Pagina non trovata","La pagina che cerchi non esiste più o è stata spostata.") + '''
+<section class="band"><div class="wrap"><div class="btns"><a class="btn arancio" href="index.html">Torna alla Home</a><a class="btn vuoto" href="contatti.html">Contatti</a></div></div></section>
+''' + FOOT
+
+for nome, html in pagine.items():
+    (OUT / nome).write_text(html, encoding="utf-8")
+print("scritte", len(pagine), "pagine")
