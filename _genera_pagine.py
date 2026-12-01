@@ -90,7 +90,7 @@ FOOT = f'''</main>
     <h3>Pagine</h3>
     <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="privacy.html">Privacy</a></li></ul>
   </div>
-  <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; P.IVA {TODO("P.IVA da inserire")} &middot; Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
+  <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; P.IVA IT05564840014 &middot; Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
 </div></footer>
 <script src="js/main.js"></script>
 </body>
@@ -392,7 +392,7 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
 
 pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sito Alpimotor.","") + testata("Informativa privacy","Come trattiamo i dati di chi visita il sito.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
-  <p>Titolare del trattamento: Alpimotor S.r.l., {INDIRIZZO}, {CITTA}, P.IVA {TODO("da inserire")}, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>Titolare del trattamento: Alpimotor S.r.l., {INDIRIZZO}, {CITTA}, P.IVA IT05564840014, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <h2>Cookie</h2>
   <p>Questo sito non usa cookie di profilazione né strumenti di statistica di terze parti. I caratteri sono ospitati sul sito stesso, senza collegamenti a servizi esterni.</p>
   <h2>Richieste di prenotazione</h2>
