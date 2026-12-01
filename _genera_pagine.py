@@ -35,6 +35,8 @@ def head(titolo, descr, pagina):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titolo}</title>
 <meta name="description" content="{descr}">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
@@ -59,7 +61,7 @@ def head(titolo, descr, pagina):
 FOOT = f'''</main>
 <footer class="site"><div class="wrap">
   <div>
-    <h3>Alpimotor S.r.l.</h3>
+    <img class="logo-footer" src="img/logo-bianco.png" alt="Alpimotor" width="100" height="56">
     <p>Service Volkswagen, Centro Revisioni e vendita auto nuove e usate multimarca.</p>
     <p>{INDIRIZZO}<br>{CITTA}<br><a href="{MAPS}">Apri in Google Maps</a></p>
   </div>
@@ -101,7 +103,7 @@ def card(ico, titolo, testo, link=None, etichetta=None):
 
 CTA = f'''<section class="band blu cta-band"><div class="wrap">
   <div><h2>Ti serve un tagliando o la revisione?</h2><p>Chiamaci o mandaci una richiesta: ti richiamiamo noi per fissare giorno e ora.</p></div>
-  <div class="btns" style="margin:0"><a class="btn arancio" href="contatti.html#prenota">Prenota online</a><a class="btn bianco" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
+  <div class="btns" style="margin:0"><a class="btn bianco" href="contatti.html#prenota">Prenota online</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
 </div></section>
 '''
 
@@ -144,10 +146,11 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   {SCENA}
   <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
   <div class="wrap">
+    <p class="marchio-vw">Service Partner Volkswagen &middot; Centro Revisioni &middot; Vendita</p>
     <h1>La tua auto in buone mani, nel Pinerolese</h1>
     <p>Service ufficiale Volkswagen, centro revisioni e auto nuove e usate. Da oltre 35 anni a San Secondo di Pinerolo, con una famiglia che ci mette la faccia.</p>
     <div class="btns">
-      <a class="btn arancio" href="contatti.html#prenota">Prenota tagliando o revisione</a>
+      <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
     </div>
   </div>
@@ -163,9 +166,9 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div>
 
 <section class="band"><div class="wrap">
-  <h2>Cosa facciamo</h2>
-  <p class="lead">Tre reparti sotto lo stesso tetto: porti l'auto una volta sola e pensiamo noi al resto.</p>
-  <div class="grid" style="margin-top:2rem">
+  <div class="sezione-testa"><h2>Cosa facciamo</h2>
+  <p class="lead">Tre reparti sotto lo stesso tetto: porti l'auto una volta sola e pensiamo noi al resto.</p></div>
+  <div class="grid">
     {card("chiave","Service Volkswagen","<p>Tagliandi secondo il piano Volkswagen, diagnosi con strumenti originali, ricambi originali e interventi in garanzia. Seguiamo anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
     {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, con controllo preliminare. Se serve una riparazione la facciamo subito in officina, senza girare tra più posti.</p>","servizi.html#revisioni","Come funziona")}
     {card("auto","Auto nuove e usate","<p>Volkswagen nuove e usato multimarca selezionato, con permuta della tua auto e finanziamento su misura.</p>","usato.html","Guarda l'usato")}
@@ -177,7 +180,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
     <h2>Da oltre 35 anni al vostro servizio</h2>
     <p>Alpimotor è un'azienda di famiglia. Siamo in 12 e ci conosciamo per nome, come molti dei nostri clienti: c'è chi ci porta l'auto da tre generazioni.</p>
     <p>Vendita, officina, revisione, garanzie e finanziamenti si fanno qui, con le stesse persone. Ti diciamo cosa serve davvero alla tua auto, quanto costa prima di iniziare e quando sarà pronta.</p>
-    <div class="btns"><a class="btn arancio" href="contatti.html">Vieni a trovarci</a></div>
+    <div class="btns"><a class="btn primario" href="contatti.html">Vieni a trovarci</a></div>
   </div>
   <div class="cifre">
     <div class="cifra"><b>35+</b><span>anni di attività</span></div>
@@ -210,7 +213,7 @@ pagine["servizi.html"] = head("Servizi | Alpimotor", "Service Volkswagen, centro
     <h2>Centro Revisioni</h2>
     <p>Facciamo la revisione ministeriale in sede, su prenotazione, anche il sabato mattina e pomeriggio.</p>
     <p>Prima della prova controlliamo i punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare lo facciamo in officina, così eviti di tornare.</p>
-    <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota la revisione</a></div>
+    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a></div>
   </div>
   <div class="orario">
     <h3>Ogni quanto va fatta</h3>
@@ -250,7 +253,7 @@ pagine["usato.html"] = head("Auto usate | Alpimotor","Auto usate multimarca cont
   <div>
     <h2>Le auto disponibili</h2>
     <p>Il nostro parco usato cambia ogni settimana. Trovi tutte le auto disponibili, con foto e prezzi, qui:</p>
-    <div class="btns"><a class="btn arancio" href="#">{TODO("Link al parco usato da inserire")}</a></div>
+    <div class="btns"><a class="btn primario" href="#">{TODO("Link al parco usato da inserire")}</a></div>
     <p style="margin-top:1.5rem">Cerchi un modello preciso che non vedi? Dicci cosa ti serve e lo cerchiamo noi.</p>
     <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="mailto:{EMAIL_VEND}?subject=Ricerca%20auto%20usata">Scrivi alle vendite</a></div>
   </div>
@@ -285,7 +288,7 @@ pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | A
     <li>Guarda la data di produzione sul fianco (le 4 cifre DOT): dopo 5-6 anni la mescola si indurisce.</li>
     <li>Le gomme estive che smonti le possiamo tenere noi in deposito fino alla primavera.</li>
   </ul>
-  <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota il cambio gomme</a></div>
+  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota il cambio gomme</a></div>
 </div></div></section>
 ''' + FOOT
 
@@ -306,7 +309,7 @@ pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alp
   </ul>
   <h2>Come arrivare preparati</h2>
   <p>Porta il libretto di circolazione e controlla che tutte le lampadine funzionino: è il motivo più comune di esito "ripetere". Da noi facciamo un controllo prima della prova e, se serve, sistemiamo subito in officina.</p>
-  <div class="btns"><a class="btn arancio" href="contatti.html#prenota">Prenota la revisione</a></div>
+  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a></div>
 </div></div></section>
 ''' + FOOT
 
@@ -341,7 +344,7 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
     </div>
     <label for="note">Note<textarea id="note" name="note" rows="3"></textarea></label>
     <p class="piccolo">I dati servono solo a ricontattarti per l'appuntamento. <a href="privacy.html">Informativa privacy</a></p>
-    <button class="btn arancio" type="submit">Prepara la richiesta</button>
+    <button class="btn primario" type="submit">Prepara la richiesta</button>
     <p class="esito piccolo" hidden>Si è aperto il tuo programma di posta: controlla e premi Invia. Se non si apre, chiamaci al {TEL}.</p>
   </form>
 </div></section>
@@ -366,7 +369,7 @@ pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sit
 ''' + FOOT
 
 pagine["404.html"] = head("Pagina non trovata | Alpimotor","","") + testata("Pagina non trovata","La pagina che cerchi non esiste più o è stata spostata.") + '''
-<section class="band"><div class="wrap"><div class="btns"><a class="btn arancio" href="index.html">Torna alla Home</a><a class="btn vuoto" href="contatti.html">Contatti</a></div></div></section>
+<section class="band"><div class="wrap"><div class="btns"><a class="btn primario" href="index.html">Torna alla Home</a><a class="btn vuoto" href="contatti.html">Contatti</a></div></div></section>
 ''' + FOOT
 
 for nome, html in pagine.items():
