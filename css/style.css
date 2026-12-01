@@ -177,3 +177,4 @@ footer.site .legale{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);
   nav.menu{inset:68px 0 auto 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:860px){.fisso{position:sticky;top:110px}}

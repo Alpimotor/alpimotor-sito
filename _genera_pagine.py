@@ -9,6 +9,8 @@ EMAIL = "alpimotor@alpimotor.it"
 EMAIL_VEND = "andrea@alpimotor.it"
 INDIRIZZO = "Via Valpellice, 71"
 CITTA = "10060 San Secondo di Pinerolo (TO)"
+AUTOSCOUT = "https://www.autoscout24.it/concessionari/alpimotor-srl"
+VW_PROMO = "https://www.volkswagen.it/it/area-clienti/promozioni-e-vantaggi.html"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Alpimotor+Via+Valpellice+71+San+Secondo+di+Pinerolo"
 TODO = lambda t: f'<mark class="todo">{t}</mark>'
 
@@ -71,7 +73,7 @@ FOOT = f'''</main>
       <li>Tel. <a href="tel:{TEL_LINK}">{TEL}</a></li>
       <li>Service: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li>Vendite: <a href="mailto:{EMAIL_VEND}">{EMAIL_VEND}</a></li>
-      <li><a href="contatti.html#prenota">Prenota tagliando o revisione</a></li>
+      <li><a href="contatti.html#prenota">Prenota un appuntamento</a></li>
     </ul>
   </div>
   <div>
@@ -102,7 +104,7 @@ def card(ico, titolo, testo, link=None, etichetta=None):
     return f'<article class="card"><div class="ico">{ICONE[ico]}</div><div class="corpo"><h3>{titolo}</h3>{testo}{l}</div></article>'
 
 CTA = f'''<section class="band blu cta-band"><div class="wrap">
-  <div><h2>Ti serve un tagliando o la revisione?</h2><p>Chiamaci o mandaci una richiesta: ti richiamiamo noi per fissare giorno e ora.</p></div>
+  <div><h2>Prenota il tuo appuntamento</h2><p>Tagliando, revisione o un incontro con le vendite: chiamaci o mandaci una richiesta e ti richiamiamo noi.</p></div>
   <div class="btns" style="margin:0"><a class="btn bianco" href="contatti.html#prenota">Prenota online</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
 </div></section>
 '''
@@ -141,14 +143,14 @@ SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYM
 pagine = {}
 
 pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo",
-  "Alpimotor a San Secondo di Pinerolo (TO): centro ufficiale Service Volkswagen, centro revisioni e vendita auto nuove e usate multimarca da oltre 35 anni.", "index.html") + f'''
+  "Alpimotor a San Secondo di Pinerolo (TO): centro ufficiale Service Volkswagen, centro revisioni e vendita auto nuove e usate multimarca dal 1988.", "index.html") + f'''
 <section class="hero">
   {SCENA}
   <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
   <div class="wrap">
     <p class="marchio-vw">Service Partner Volkswagen &middot; Centro Revisioni &middot; Vendita</p>
-    <h1>La tua auto in buone mani, nel Pinerolese</h1>
-    <p>Service ufficiale Volkswagen, centro revisioni e auto nuove e usate. Da oltre 35 anni a San Secondo di Pinerolo, con una famiglia che ci mette la faccia.</p>
+    <h1>La tua storia su strada, dal 1988.</h1>
+    <p>Assistenza ufficiale Volkswagen, centro revisioni e vendita di auto nuove e usate a San Secondo di Pinerolo. Un'azienda di famiglia che accompagna i suoi clienti, chilometro dopo chilometro.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
@@ -177,13 +179,13 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 
 <section class="band grigio"><div class="wrap due">
   <div>
-    <h2>Da oltre 35 anni al vostro servizio</h2>
+    <h2>Dal 1988 al vostro servizio</h2>
     <p>Alpimotor è un'azienda di famiglia. Siamo in 12 e ci conosciamo per nome, come molti dei nostri clienti: c'è chi ci porta l'auto da tre generazioni.</p>
     <p>Vendita, officina, revisione, garanzie e finanziamenti si fanno qui, con le stesse persone. Ti diciamo cosa serve davvero alla tua auto, quanto costa prima di iniziare e quando sarà pronta.</p>
     <div class="btns"><a class="btn primario" href="contatti.html">Vieni a trovarci</a></div>
   </div>
   <div class="cifre">
-    <div class="cifra"><b>35+</b><span>anni di attività</span></div>
+    <div class="cifra"><b>1988</b><span>anno di fondazione</span></div>
     <div class="cifra"><b>12</b><span>persone in squadra</span></div>
     <div class="cifra"><b>3</b><span>reparti: Service, Revisioni, Vendite</span></div>
     <div class="cifra"><b>1</b><span>solo posto per tutta la tua auto</span></div>
@@ -237,30 +239,37 @@ pagine["servizi.html"] = head("Servizi | Alpimotor", "Service Volkswagen, centro
 </div></section>
 {CTA}''' + FOOT
 
-pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni in corso sul Service Volkswagen e sulle revisioni da Alpimotor, San Secondo di Pinerolo.","promozioni.html") + testata("Promozioni Service","Le offerte del momento su tagliandi, pneumatici e revisioni.") + f'''
-<section class="band"><div class="wrap">
-  <div class="grid">
-    {card("gomma","Cambio gomme invernali",f"<p>{TODO('Descrizione e prezzo della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
-    {card("chiave","Tagliando Volkswagen",f"<p>{TODO('Descrizione e prezzo della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
-    {card("spunta","Revisione",f"<p>{TODO('Descrizione della promozione da inserire')}</p><p class='piccolo'>Valida fino al {TODO('data')}</p>","contatti.html#prenota","Prenota")}
+pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni Service Volkswagen in corso, valide anche presso Alpimotor a San Secondo di Pinerolo.","promozioni.html") + testata("Promozioni Service","Le offerte Volkswagen su tagliandi, ricambi e manutenzione, valide anche nella nostra officina.") + f'''
+<section class="band"><div class="wrap due">
+  <div>
+    <h2>Le promozioni Service Volkswagen</h2>
+    <p>Come Service Partner Volkswagen applichiamo le promozioni ufficiali della Casa: pacchetti di manutenzione, tagliandi a prezzo dedicato per le vetture con qualche anno di vita, ricambi e accessori originali in offerta.</p>
+    <p>L'elenco aggiornato, con condizioni e scadenze, è pubblicato sul sito Volkswagen Italia. Scegli la promozione che ti interessa e prenota da noi: pensiamo a tutto il resto.</p>
+    <div class="btns">
+      <a class="btn primario" href="{VW_PROMO}" target="_blank" rel="noopener">Vedi le promozioni su volkswagen.it</a>
+      <a class="btn vuoto" href="contatti.html#prenota">Prenota con Alpimotor</a>
+    </div>
   </div>
-  <p class="piccolo" style="margin-top:1.5rem">Le promozioni valgono fino alla data indicata. Per i dettagli chiedi in accettazione.</p>
+  <div class="grid">
+    {card("chiave","Tagliandi e manutenzione","<p>Manutenzione secondo il piano Volkswagen, con ricambi e lubrificanti originali.</p>")}
+    {card("scudo","Ricambi e accessori originali","<p>Le offerte del momento su ricambi, accessori e pneumatici.</p>")}
+  </div>
 </div></section>
 {CTA}''' + FOOT
 
-pagine["usato.html"] = head("Auto usate | Alpimotor","Auto usate multimarca controllate e garantite ad Alpimotor, San Secondo di Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate","Usato multimarca controllato nella nostra officina prima della vendita.") + f'''
-<section class="band"><div class="wrap due">
-  <div>
-    <h2>Le auto disponibili</h2>
-    <p>Il nostro parco usato cambia ogni settimana. Trovi tutte le auto disponibili, con foto e prezzi, qui:</p>
-    <div class="btns"><a class="btn primario" href="#">{TODO("Link al parco usato da inserire")}</a></div>
-    <p style="margin-top:1.5rem">Cerchi un modello preciso che non vedi? Dicci cosa ti serve e lo cerchiamo noi.</p>
-    <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="mailto:{EMAIL_VEND}?subject=Ricerca%20auto%20usata">Scrivi alle vendite</a></div>
+pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multimarca garantite, con check-up tecnico completo, ad Alpimotor a San Secondo di Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
+<section class="band"><div class="wrap due" style="align-items:start">
+  <div class="fisso">
+    <h2>Le vetture disponibili</h2>
+    <p>Il nostro parco usato si rinnova ogni settimana. Tutte le vetture disponibili, con fotografie, caratteristiche e prezzo, sono pubblicate sulla nostra vetrina AutoScout24.</p>
+    <div class="btns"><a class="btn primario" href="{AUTOSCOUT}" target="_blank" rel="noopener">Vedi tutte le auto su AutoScout24</a></div>
+    <p style="margin-top:1.6rem">Non trovi il modello che cerchi? Indicaci marca, budget e alimentazione: lo cerchiamo noi tra le nostre fonti selezionate.</p>
+    <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="contatti.html#prenota">Fissa un appuntamento</a></div>
   </div>
   <div class="grid">
-    {card("spunta","Controllata in officina","<p>Ogni auto passa dalla nostra officina prima di essere consegnata.</p>")}
-    {card("scudo","Con garanzia","<p>Le auto vendute a privati hanno la garanzia di legge, con estensioni a richiesta.</p>")}
-    {card("euro","Permuta e finanziamento","<p>Valutiamo la tua auto e ti proponiamo una rata su misura.</p>")}
+    {card("spunta","Check-up tecnico completo","<p>Prima della consegna ogni vettura supera un controllo approfondito nella nostra officina autorizzata Volkswagen:</p><ul><li>diagnosi elettronica delle centraline</li><li>freni, sterzo e sospensioni</li><li>pneumatici, livelli e batteria</li><li>verifica di chilometraggio e storico manutenzioni</li></ul>")}
+    {card("scudo","Garantita","<p>Tutte le nostre auto usate sono vendute con garanzia e con l'assistenza diretta della nostra officina, anche dopo l'acquisto.</p>")}
+    {card("euro","Permuta e finanziamento","<p>Valutiamo la tua auto in permuta e ti proponiamo un finanziamento su misura, con rata e costi chiari prima della firma.</p>")}
   </div>
 </div></section>
 {CTA}''' + FOOT
@@ -325,21 +334,22 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
 
 <section class="band grigio" id="prenota"><div class="wrap due" style="align-items:start">
   <div>
-    <h2>Prenota tagliando o revisione</h2>
-    <p>Compila il modulo: si apre una email già scritta da inviare a noi. Ti richiamiamo per confermare giorno e ora.</p>
-    <p>Preferisci telefonare? Chiama il <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> negli orari dell'officina.</p>
+    <h2>Prenota un appuntamento</h2>
+    <p>Tagliando, revisione, cambio gomme o un incontro con le vendite per un'auto nuova, un usato o la valutazione della tua permuta.</p>
+    <p>Compila il modulo: si apre una email già pronta indirizzata a <a href="mailto:{EMAIL}">{EMAIL}</a>. La ricevi tu in copia nella posta inviata e noi ti richiamiamo per confermare giorno e ora.</p>
+    <p>Preferisci telefonare? Chiama il <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a>.</p>
   </div>
   <form class="prenota" data-email="{EMAIL}">
     <label for="servizio">Cosa ti serve
       <select id="servizio" name="servizio">
-        <option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option><option>Altro</option>
+        <optgroup label="Officina e revisioni"><option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option></optgroup><optgroup label="Vendite"><option>Appuntamento vendite - auto nuova</option><option>Appuntamento vendite - auto usata</option><option>Valutazione permuta</option><option>Preventivo finanziamento</option></optgroup><option>Altro</option>
       </select></label>
     <div class="riga">
       <label for="nome">Nome e cognome<input id="nome" name="nome" required autocomplete="name"></label>
       <label for="telefono">Telefono<input id="telefono" name="telefono" type="tel" required autocomplete="tel"></label>
     </div>
     <div class="riga">
-      <label for="auto">Auto e targa<input id="auto" name="auto" placeholder="Es. Golf, AB123CD"></label>
+      <label for="auto">Auto e targa (se ne hai una)<input id="auto" name="auto" placeholder="Es. Golf, AB123CD"></label>
       <label for="giorno">Giorno preferito<input id="giorno" name="giorno" type="date"></label>
     </div>
     <label for="note">Note<textarea id="note" name="note" rows="3"></textarea></label>
