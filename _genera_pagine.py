@@ -18,6 +18,7 @@ MENU = [("index.html","Home"),("servizi.html","Servizi"),("promozioni.html","Pro
         ("usato.html","Usato"),("news.html","News"),("contatti.html","Contatti")]
 
 ICONE = {
+ "consulenza": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h32v22H24l-8 7v-7h-6z"/><path d="M42 24h12v20h-5v6l-7-6H28v-8"/><path d="M18 22h16M18 29h10"/></svg>',
  "chiave": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8a14 14 0 0 0-13 19L9 45a5 5 0 0 0 7 7l18-18a14 14 0 0 0 19-13l-8 4-6-6 4-8a14 14 0 0 0-3 0z"/></svg>',
  "spunta": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="50" rx="5"/><path d="M24 8v6h16V8"/><path d="M22 36l7 7 14-15"/></svg>',
  "auto": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40v-8l6-12a5 5 0 0 1 4-3h28a5 5 0 0 1 4 3l6 12v8a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z"/><path d="M8 32h48"/><circle cx="19" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></svg>',
@@ -64,7 +65,7 @@ FOOT = f'''</main>
 <footer class="site"><div class="wrap">
   <div>
     <img class="logo-footer" src="img/logo-bianco.png" alt="Alpimotor" width="100" height="56">
-    <p>Service Volkswagen, Centro Revisioni e vendita auto nuove e usate multimarca.</p>
+    <p>Centro ufficiale Volkswagen, Centro Revisioni e Concessionario Multimarca. Dal 1988.</p>
     <p>{INDIRIZZO}<br>{CITTA}<br><a href="{MAPS}">Apri in Google Maps</a></p>
   </div>
   <div>
@@ -143,14 +144,14 @@ SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYM
 pagine = {}
 
 pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo",
-  "Alpimotor a San Secondo di Pinerolo (TO): centro ufficiale Service Volkswagen, centro revisioni e vendita auto nuove e usate multimarca dal 1988.", "index.html") + f'''
+  "Alpimotor a San Secondo di Pinerolo (TO): Centro ufficiale Volkswagen, Centro Revisioni e Concessionario Multimarca dal 1988. Consulenza flotte e automotive.", "index.html") + f'''
 <section class="hero">
   {SCENA}
   <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
   <div class="wrap">
-    <p class="marchio-vw">Service Partner Volkswagen &middot; Centro Revisioni &middot; Vendita</p>
+    <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>
-    <p>Assistenza ufficiale Volkswagen, centro revisioni e vendita di auto nuove e usate a San Secondo di Pinerolo. Un'azienda di famiglia che accompagna i suoi clienti, chilometro dopo chilometro.</p>
+    <p>Dalla prima auto alla flotta aziendale, ogni viaggio merita chi lo conosce davvero. Competenza Volkswagen, passione di famiglia e la cura di chi ti chiama per nome.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
@@ -169,25 +170,26 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 
 <section class="band"><div class="wrap">
   <div class="sezione-testa"><h2>Cosa facciamo</h2>
-  <p class="lead">Tre reparti sotto lo stesso tetto: porti l'auto una volta sola e pensiamo noi al resto.</p></div>
-  <div class="grid">
-    {card("chiave","Service Volkswagen","<p>Tagliandi secondo il piano Volkswagen, diagnosi con strumenti originali, ricambi originali e interventi in garanzia. Seguiamo anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
-    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, con controllo preliminare. Se serve una riparazione la facciamo subito in officina, senza girare tra più posti.</p>","servizi.html#revisioni","Come funziona")}
-    {card("auto","Auto nuove e usate","<p>Volkswagen nuove e usato multimarca selezionato, con permuta della tua auto e finanziamento su misura.</p>","usato.html","Guarda l'usato")}
+  <p class="lead">Un unico punto di riferimento per tutto ciò che riguarda la tua mobilità, dalla manutenzione alla scelta della prossima auto.</p></div>
+  <div class="grid quattro">
+    {card("chiave","Centro ufficiale Volkswagen","<p>Tecnici formati dalla Casa, diagnosi ufficiale, ricambi originali e interventi in garanzia. La tua Volkswagen trattata come merita, e con la stessa cura anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
+    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, anche il sabato. Pre-controllo incluso e officina a due passi: esci con l'auto in regola, senza perdere tempo.</p>","servizi.html#revisioni","Come funziona")}
+    {card("auto","Concessionario Multimarca","<p>Volkswagen nuove e usato multimarca selezionato e garantito, con valutazione della permuta e finanziamenti costruiti su di te.</p>","usato.html","Guarda l'usato")}
+    {card("consulenza","Consulenza automotive","<p>Gestione flotte aziendali, ottimizzazione del parco auto e consulenza su acquisto, noleggio e costi di esercizio. Per aziende e privati.</p>","servizi.html#consulenza","Scopri la consulenza")}
   </div>
 </div></section>
 
 <section class="band grigio"><div class="wrap due">
   <div>
-    <h2>Dal 1988 al vostro servizio</h2>
-    <p>Alpimotor è un'azienda di famiglia. Siamo in 12 e ci conosciamo per nome, come molti dei nostri clienti: c'è chi ci porta l'auto da tre generazioni.</p>
-    <p>Vendita, officina, revisione, garanzie e finanziamenti si fanno qui, con le stesse persone. Ti diciamo cosa serve davvero alla tua auto, quanto costa prima di iniziare e quando sarà pronta.</p>
+    <h2>Dal 1988, la passione è di famiglia</h2>
+    <p>Da quasi quarant'anni Alpimotor è il punto di riferimento del Pinerolese per chi cerca competenza e fiducia. Una squadra di 12 professionisti, guidata dalla stessa famiglia, che ha visto crescere generazioni di clienti e delle loro auto.</p>
+    <p>Crediamo in un modo semplice di lavorare: dirti con chiarezza cosa serve, quanto costa e quando sarà pronto. Perché la tua storia su strada merita trasparenza, oltre che passione.</p>
     <div class="btns"><a class="btn primario" href="contatti.html">Vieni a trovarci</a></div>
   </div>
   <div class="cifre">
     <div class="cifra"><b>1988</b><span>anno di fondazione</span></div>
     <div class="cifra"><b>12</b><span>persone in squadra</span></div>
-    <div class="cifra"><b>3</b><span>reparti: Service, Revisioni, Vendite</span></div>
+    <div class="cifra"><b>4</b><span>aree: Service, Revisioni, Vendite, Consulenza</span></div>
     <div class="cifra"><b>1</b><span>solo posto per tutta la tua auto</span></div>
   </div>
 </div></section>
@@ -198,7 +200,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div></section>
 {CTA}''' + FOOT
 
-pagine["servizi.html"] = head("Servizi | Alpimotor", "Service Volkswagen, centro revisioni, carrozzeria, pneumatici, vendita, flotte aziendali e finanziamenti ad Alpimotor, San Secondo di Pinerolo.", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
+pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo.", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
 <section class="band" id="service"><div class="wrap">
   <h2>Officina e Service</h2>
   <div class="grid">
@@ -234,8 +236,18 @@ pagine["servizi.html"] = head("Servizi | Alpimotor", "Service Volkswagen, centro
     {card("auto","Auto nuove Volkswagen","<p>Ti aiutiamo a scegliere il modello e l'allestimento giusti e ti seguiamo fino alla consegna.</p>")}
     {card("spunta","Usato multimarca","<p>Auto usate controllate in officina prima della vendita, con garanzia.</p>","usato.html","Vedi l'usato")}
     {card("euro","Finanziamenti e permute","<p>Valutiamo la tua auto in permuta e prepariamo un finanziamento su misura, con rata e costi chiari prima di firmare.</p>")}
-    {card("flotta","Flotte aziendali","<p>Per aziende e partite IVA: acquisto e manutenzione programmata di più veicoli, con un referente unico.</p>")}
   </div>
+</div></section>
+
+<section class="band grigio" id="consulenza"><div class="wrap">
+  <div class="sezione-testa"><h2>Consulenza automotive</h2>
+  <p class="lead">L'esperienza di un centro ufficiale al servizio della tua azienda e delle tue scelte. Ti aiutiamo a spendere meglio e a guidare senza pensieri.</p></div>
+  <div class="grid">
+    {card("flotta","Gestione flotte aziendali","<p>Un referente unico per i veicoli della tua azienda: scelta dei mezzi, manutenzione programmata, scadenze, revisioni e sostituzioni, con meno fermi e costi sotto controllo.</p>")}
+    {card("auto","Gestione del parco auto","<p>Analizziamo il tuo parco auto, chilometraggi e costi di esercizio per capire quali vetture tenere, rinnovare o sostituire, e quando conviene farlo.</p>")}
+    {card("consulenza","Consulenza su misura","<p>Acquisto o noleggio, alimentazione più adatta, valore residuo, finanziamenti: ti consigliamo la soluzione giusta per le tue esigenze, da privato o da azienda.</p>")}
+  </div>
+  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Richiedi una consulenza</a></div>
 </div></section>
 {CTA}''' + FOOT
 
@@ -342,7 +354,7 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
   <form class="prenota" data-email="{EMAIL}">
     <label for="servizio">Cosa ti serve
       <select id="servizio" name="servizio">
-        <optgroup label="Officina e revisioni"><option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option></optgroup><optgroup label="Vendite"><option>Appuntamento vendite - auto nuova</option><option>Appuntamento vendite - auto usata</option><option>Valutazione permuta</option><option>Preventivo finanziamento</option></optgroup><option>Altro</option>
+        <optgroup label="Officina e revisioni"><option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option></optgroup><optgroup label="Vendite"><option>Appuntamento vendite - auto nuova</option><option>Appuntamento vendite - auto usata</option><option>Valutazione permuta</option><option>Preventivo finanziamento</option></optgroup><optgroup label="Consulenza"><option>Consulenza flotte e parco auto</option><option>Consulenza automotive</option></optgroup><option>Altro</option>
       </select></label>
     <div class="riga">
       <label for="nome">Nome e cognome<input id="nome" name="nome" required autocomplete="name"></label>
