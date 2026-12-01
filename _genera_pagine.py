@@ -151,7 +151,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <div class="wrap">
     <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>
-    <p>Dalla prima auto alla flotta aziendale, ogni viaggio merita chi lo conosce davvero. Competenza Volkswagen, passione di famiglia e la cura di chi ti chiama per nome.</p>
+    <p>Dalla prima auto alla flotta aziendale, ogni viaggio merita chi lo conosce davvero. Competenza Volkswagen e passione di famiglia, al servizio della tua mobilità.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
@@ -275,7 +275,6 @@ pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multi
     <h2>Le vetture disponibili</h2>
     <p>Il nostro parco usato si rinnova ogni settimana. Tutte le vetture disponibili, con fotografie, caratteristiche e prezzo, sono pubblicate sulla nostra vetrina AutoScout24.</p>
     <div class="btns"><a class="btn primario" href="{AUTOSCOUT}" target="_blank" rel="noopener">Vedi tutte le auto su AutoScout24</a></div>
-    <p style="margin-top:1.6rem">Non trovi il modello che cerchi? Indicaci marca, budget e alimentazione: lo cerchiamo noi tra le nostre fonti selezionate.</p>
     <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="contatti.html#prenota">Fissa un appuntamento</a></div>
   </div>
   <div class="grid">
@@ -284,7 +283,21 @@ pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multi
     {card("euro","Permuta e finanziamento","<p>Valutiamo la tua auto in permuta e ti proponiamo un finanziamento su misura, con rata e costi chiari prima della firma.</p>")}
   </div>
 </div></section>
-{CTA}''' + FOOT
+<section class="band blu" id="ricerca"><div class="wrap due">
+  <div>
+    <h2>Non trovi la tua auto? La cerchiamo noi, in tutta Europa.</h2>
+    <p style="color:#c3cede">Grazie al nostro canale ufficiale esclusivo accediamo a una selezione di vetture usate garantite del Gruppo Volkswagen e delle principali marche, in Italia e in tutta Europa.</p>
+    <p style="color:#c3cede">Dicci cosa cerchi: troviamo noi l'auto giusta per te, la verifichiamo e te la consegniamo pronta, garantita e con tutte le pratiche già sbrigate.</p>
+    <div class="btns"><a class="btn bianco" href="contatti.html#prenota">Richiedi una ricerca personalizzata</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
+  </div>
+  <ol class="passi">
+    <li><b>Ci racconti cosa cerchi</b><span>Modello, budget, alimentazione, chilometri, allestimento: le tue esigenze, non le nostre giacenze.</span></li>
+    <li><b>Cerchiamo per te</b><span>Selezioniamo le migliori proposte tra le vetture garantite disponibili in Italia e in Europa.</span></li>
+    <li><b>Scegli con calma</b><span>Ti presentiamo le alternative con prezzo, storico e condizioni, senza impegno.</span></li>
+    <li><b>Te la consegniamo pronta</b><span>Trasporto, controllo nella nostra officina, garanzia e immatricolazione: pensiamo a tutto noi.</span></li>
+  </ol>
+</div></section>
+''' + FOOT
 
 pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratici su revisione, gomme invernali e manutenzione dalla squadra di Alpimotor.","news.html") + testata("News e approfondimenti","Consigli pratici per la tua auto, spiegati in modo semplice.") + f'''
 <section class="band"><div class="wrap">
@@ -354,7 +367,7 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
   <form class="prenota" data-email="{EMAIL}">
     <label for="servizio">Cosa ti serve
       <select id="servizio" name="servizio">
-        <optgroup label="Officina e revisioni"><option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option></optgroup><optgroup label="Vendite"><option>Appuntamento vendite - auto nuova</option><option>Appuntamento vendite - auto usata</option><option>Valutazione permuta</option><option>Preventivo finanziamento</option></optgroup><optgroup label="Consulenza"><option>Consulenza flotte e parco auto</option><option>Consulenza automotive</option></optgroup><option>Altro</option>
+        <optgroup label="Officina e revisioni"><option>Tagliando</option><option>Revisione</option><option>Cambio gomme</option><option>Riparazione o diagnosi</option></optgroup><optgroup label="Vendite"><option>Appuntamento vendite - auto nuova</option><option>Appuntamento vendite - auto usata</option><option>Ricerca auto personalizzata</option><option>Valutazione permuta</option><option>Preventivo finanziamento</option></optgroup><optgroup label="Consulenza"><option>Consulenza flotte e parco auto</option><option>Consulenza automotive</option></optgroup><option>Altro</option>
       </select></label>
     <div class="riga">
       <label for="nome">Nome e cognome<input id="nome" name="nome" required autocomplete="name"></label>
