@@ -47,7 +47,7 @@ def head(titolo, descr, pagina):
 <div class="topbar"><div class="wrap">
   <div class="info">
     <span>Tel. <a href="tel:{TEL_LINK}">{TEL}</a></span>
-    <span><a href="{MAPS}">{INDIRIZZO}, San Secondo di Pinerolo</a></span>
+    <span><a href="{MAPS}">{INDIRIZZO}, San Secondo di Pinerolo (TO)</a></span>
   </div>
   <span class="orario-oggi">Officina lun-ven 8-12 / 14-18</span>
 </div></div>
@@ -143,7 +143,7 @@ SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYM
 
 pagine = {}
 
-pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo",
+pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo (TO)",
   "Alpimotor a San Secondo di Pinerolo (TO): Centro ufficiale Volkswagen, Centro Revisioni e Concessionario Multimarca dal 1988. Consulenza flotte e automotive.", "index.html") + f'''
 <section class="hero">
   {SCENA}
@@ -200,7 +200,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div></section>
 {CTA}''' + FOOT
 
-pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo.", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
+pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
 <section class="band" id="service"><div class="wrap">
   <h2>Officina e Service</h2>
   <div class="grid">
@@ -251,7 +251,7 @@ pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswage
 </div></section>
 {CTA}''' + FOOT
 
-pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni Service Volkswagen in corso, valide anche presso Alpimotor a San Secondo di Pinerolo.","promozioni.html") + testata("Promozioni Service","Le offerte Volkswagen su tagliandi, ricambi e manutenzione, valide anche nella nostra officina.") + f'''
+pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni Service Volkswagen in corso, valide anche presso Alpimotor a San Secondo di Pinerolo (TO).","promozioni.html") + testata("Promozioni Service","Le offerte Volkswagen su tagliandi, ricambi e manutenzione, valide anche nella nostra officina.") + f'''
 <section class="band"><div class="wrap due">
   <div>
     <h2>Le promozioni Service Volkswagen</h2>
@@ -269,7 +269,7 @@ pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni
 </div></section>
 {CTA}''' + FOOT
 
-pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multimarca garantite, con check-up tecnico completo, ad Alpimotor a San Secondo di Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
+pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multimarca garantite, con check-up tecnico completo, ad Alpimotor a San Secondo di Pinerolo (TO). Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
 <section class="band"><div class="wrap due" style="align-items:start">
   <div class="fisso">
     <h2>Le vetture disponibili</h2>
@@ -347,7 +347,7 @@ pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alp
 </div></div></section>
 ''' + FOOT
 
-pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo. Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Chiamaci, scrivici o passa a trovarci in Via Valpellice.") + f'''
+pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo (TO). Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Chiamaci, scrivici o passa a trovarci in Via Valpellice.") + f'''
 <section class="band"><div class="wrap">
   <div class="rapidi" style="margin-top:0">
     <div><div class="et">Telefono</div><a class="val" href="tel:{TEL_LINK}">{TEL}</a></div>
