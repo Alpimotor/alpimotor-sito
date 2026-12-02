@@ -105,7 +105,7 @@ def card(ico, titolo, testo, link=None, etichetta=None):
     return f'<article class="card"><div class="ico">{ICONE[ico]}</div><div class="corpo"><h3>{titolo}</h3>{testo}{l}</div></article>'
 
 CTA = f'''<section class="band blu cta-band"><div class="wrap">
-  <div><h2>Prenota il tuo appuntamento</h2><p>Tagliando, revisione o un incontro con le vendite: chiamaci o mandaci una richiesta e ti richiamiamo noi.</p></div>
+  <div><h2>Il tuo prossimo appuntamento parte da qui</h2><p>Tagliando, revisione, una nuova auto o una consulenza: scrivici o chiamaci, al resto pensiamo noi.</p></div>
   <div class="btns" style="margin:0"><a class="btn bianco" href="contatti.html#prenota">Prenota online</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
 </div></section>
 '''
@@ -151,7 +151,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <div class="wrap">
     <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>
-    <p>Dalla prima auto alla flotta aziendale, ogni viaggio merita chi lo conosce davvero. Competenza Volkswagen e passione di famiglia, al servizio della tua mobilità.</p>
+    <p>Dalla prima auto alla flotta aziendale, ogni chilometro merita esperienza vera. Tecnologia Volkswagen, competenza certificata e un servizio che ti fa sentire sempre in buone mani.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
@@ -170,7 +170,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 
 <section class="band"><div class="wrap">
   <div class="sezione-testa"><h2>Cosa facciamo</h2>
-  <p class="lead">Un unico punto di riferimento per tutto ciò che riguarda la tua mobilità, dalla manutenzione alla scelta della prossima auto.</p></div>
+  <p class="lead">Un solo indirizzo per tutta la tua mobilità: assistenza, revisione, vendita e consulenza, con lo stesso standard di qualità.</p></div>
   <div class="grid quattro">
     {card("chiave","Centro ufficiale Volkswagen","<p>Tecnici formati dalla Casa, diagnosi ufficiale, ricambi originali e interventi in garanzia. La tua Volkswagen trattata come merita, e con la stessa cura anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
     {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, anche il sabato. Pre-controllo incluso e officina a due passi: esci con l'auto in regola, senza perdere tempo.</p>","servizi.html#revisioni","Come funziona")}
@@ -181,9 +181,9 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 
 <section class="band grigio"><div class="wrap due">
   <div>
-    <h2>Dal 1988, la passione è di famiglia</h2>
-    <p>Da quasi quarant'anni Alpimotor è il punto di riferimento del Pinerolese per chi cerca competenza e fiducia. Una squadra di 12 professionisti, guidata dalla stessa famiglia, che ha visto crescere generazioni di clienti e delle loro auto.</p>
-    <p>Crediamo in un modo semplice di lavorare: dirti con chiarezza cosa serve, quanto costa e quando sarà pronto. Perché la tua storia su strada merita trasparenza, oltre che passione.</p>
+    <h2>Dal 1988, la differenza si sente su strada</h2>
+    <p>Da quasi quarant'anni Alpimotor è il punto di riferimento del Pinerolese per chi cerca competenza e affidabilità. Una squadra di 12 professionisti tra tecnici, consulenti e specialisti, aggiornati sugli standard Volkswagen e sulle tecnologie più recenti, dall'ibrido all'elettrico.</p>
+    <p>Il nostro metodo è semplice: diagnosi precisa, preventivo chiaro, tempi certi. Niente sorprese, solo un'auto che lavora per te ogni giorno.</p>
     <div class="btns"><a class="btn primario" href="contatti.html">Vieni a trovarci</a></div>
   </div>
   <div class="cifre">
@@ -200,7 +200,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div></section>
 {CTA}''' + FOOT
 
-pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Tutto quello che serve alla tua auto, dal tagliando alla revisione, fino all'acquisto della prossima.") + f'''
+pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Assistenza ufficiale, revisioni, vendita e consulenza: tutto ciò che serve alla tua mobilità, con standard Volkswagen.") + f'''
 <section class="band" id="service"><div class="wrap">
   <h2>Officina e Service</h2>
   <div class="grid">
@@ -347,7 +347,7 @@ pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alp
 </div></div></section>
 ''' + FOOT
 
-pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo (TO). Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Chiamaci, scrivici o passa a trovarci in Via Valpellice.") + f'''
+pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo (TO). Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Siamo in Via Valpellice 71, a San Secondo di Pinerolo (TO). Chiamaci, scrivici o passa a trovarci.") + f'''
 <section class="band"><div class="wrap">
   <div class="rapidi" style="margin-top:0">
     <div><div class="et">Telefono</div><a class="val" href="tel:{TEL_LINK}">{TEL}</a></div>
