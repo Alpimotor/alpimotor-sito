@@ -493,7 +493,7 @@ pagine["revisione-auto-pinerolo.html"] = head("Revisione auto a Pinerolo, anche 
 
 <section class="band grigio"><div class="wrap">
   <div class="grid">
-    {card("euro","Quanto costa","<p>Il prezzo della revisione è fissato dal Ministero ed è uguale in tutti i centri autorizzati: nel 2026 è di <strong>79,02 euro</strong>, tutto compreso. Nessun costo nascosto.</p>")}
+    {card("euro","Quanto costa","<p>Da noi la revisione costa <strong>78,30 euro</strong>, tutto compreso. Nessun costo nascosto e nessuna sorpresa alla cassa.</p>")}
     {card("spunta","Cosa portare","<p>Basta la <strong>carta di circolazione</strong> (il libretto). Non serve che venga l'intestatario: l'auto la può portare chiunque.</p>")}
     {card("chiave","Ogni quanto va fatta","<p>La prima dopo <strong>4 anni</strong> dall'immatricolazione, poi <strong>ogni 2 anni</strong>, entro la fine del mese di scadenza.</p>","news-revisione.html","Scadenze e controlli")}
   </div>
