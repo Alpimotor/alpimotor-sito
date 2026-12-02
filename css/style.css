@@ -148,6 +148,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(0,150,214,.25);bo
 .articolo h2{margin-top:1.6em;font-size:1.4rem}
 .articolo ul{padding-left:1.2rem;margin-top:.6em}
 .articolo li+li{margin-top:.3em}
+.articolo h3{margin-top:1.3em;margin-bottom:.3em}
 .data{font-size:.85rem;color:var(--testo-2)}
 
 /* footer */

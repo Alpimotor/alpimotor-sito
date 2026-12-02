@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 # Genera le pagine statiche del sito Alpimotor con header e footer comuni.
-import pathlib, sys
+import json, pathlib, sys
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 
 TEL = "0121 500152"
 TEL_LINK = "+390121500152"
 EMAIL = "alpimotor@alpimotor.it"
 EMAIL_VEND = "andrea@alpimotor.it"
-INDIRIZZO = "Via Valpellice, 71"
+INDIRIZZO = "Via Val Pellice, 71"
 CITTA = "10060 San Secondo di Pinerolo (TO)"
 AUTOSCOUT = "https://www.autoscout24.it/concessionari/alpimotor-srl"
 VW_PROMO = "https://www.volkswagen.it/it/area-clienti/promozioni-e-vantaggi.html"
-MAPS = "https://www.google.com/maps/search/?api=1&query=Alpimotor+Via+Valpellice+71+San+Secondo+di+Pinerolo"
+MAPS = "https://www.google.com/maps/search/?api=1&query=Alpimotor+Via+Val+Pellice+71+San+Secondo+di+Pinerolo&query_place_id=ChIJpZH-EMkliEcRMubv3g2cGYc"
+SITO = "https://alpimotor.it/"
 TODO = lambda t: f'<mark class="todo">{t}</mark>'
 
 MENU = [("index.html","Home"),("servizi.html","Servizi"),("promozioni.html","Promozioni"),
@@ -29,7 +30,16 @@ ICONE = {
  "vernice": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h36v14H10z"/><path d="M46 19h8v14H30v8"/><rect x="25" y="41" width="10" height="16" rx="2"/></svg>',
 }
 
-def head(titolo, descr, pagina):
+def head(titolo, descr, pagina, url=None, extra=""):
+    # url: indirizzo canonico della pagina (di solito coincide con la voce di menu)
+    # extra: righe aggiuntive nell'<head>, ad esempio i dati strutturati
+    url = pagina if url is None else url
+    canon = (SITO if url == "index.html" else SITO + url) if url else ""
+    meta_seo = (f'<link rel="canonical" href="{canon}">\n<meta property="og:type" content="website">\n'
+                f'<meta property="og:site_name" content="Alpimotor">\n<meta property="og:locale" content="it_IT">\n'
+                f'<meta property="og:title" content="{titolo}">\n<meta property="og:description" content="{descr}">\n'
+                f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITO}img/cover.webp">\n'
+                if canon else '<meta name="robots" content="noindex">\n')
     nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h==pagina else ""}>{t}</a></li>' for h,t in MENU)
     return f'''<!doctype html>
 <html lang="it">
@@ -38,7 +48,7 @@ def head(titolo, descr, pagina):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titolo}</title>
 <meta name="description" content="{descr}">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+{meta_seo}{extra}<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -88,7 +98,7 @@ FOOT = f'''</main>
   </div>
   <div>
     <h3>Pagine</h3>
-    <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="privacy.html">Privacy</a></li></ul>
+    <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="officina-volkswagen-pinerolo.html">Officina Volkswagen</a></li><li><a href="revisione-auto-pinerolo.html">Revisioni</a></li><li><a href="privacy.html">Privacy</a></li></ul>
   </div>
   <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; P.IVA IT05564840014 &middot; Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
 </div></footer>
@@ -125,6 +135,53 @@ ORARI = '''<div class="orari">
     <tr><td>Domenica</td><td>Chiuso</td></tr></table></div>
 </div>'''
 
+# Dati strutturati (schema.org): dicono a Google chi siamo, dove siamo e gli orari.
+# Gli orari devono restare uguali a quelli della tabella ORARI e delle schede Google.
+def _orari(giorni, *fasce):
+    return [{"@type": "OpeningHoursSpecification", "dayOfWeek": giorni, "opens": a, "closes": c} for a, c in fasce]
+FERIALI = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+INDIRIZZO_LD = {"@type": "PostalAddress", "streetAddress": INDIRIZZO, "postalCode": "10060",
+                "addressLocality": "San Secondo di Pinerolo", "addressRegion": "TO", "addressCountry": "IT"}
+ZONA = ["Pinerolo", "San Secondo di Pinerolo", "Bricherasio", "Osasco", "Prarostino", "Luserna San Giovanni",
+        "Torre Pellice", "Porte", "Villar Perosa", "Cavour", "Val Pellice", "Val Chisone"]
+DATI_STRUTTURATI = {
+  "@context": "https://schema.org",
+  "@type": "AutoDealer",
+  "@id": SITO + "#alpimotor",
+  "name": "Alpimotor",
+  "legalName": "Alpimotor S.r.l.",
+  "description": "Centro ufficiale Volkswagen, Centro Revisioni e concessionario multimarca di auto nuove e usate a San Secondo di Pinerolo (TO), dal 1988.",
+  "url": SITO,
+  "logo": SITO + "img/logo.png",
+  "image": SITO + "img/cover.webp",
+  "telephone": "+39 0121 500152",
+  "email": EMAIL,
+  "vatID": "IT05564840014",
+  "foundingDate": "1988",
+  "address": INDIRIZZO_LD,
+  "hasMap": "https://maps.google.com/?cid=9734983652926809650",
+  "areaServed": [{"@type": "City", "name": z} for z in ZONA],
+  "brand": {"@type": "Brand", "name": "Volkswagen"},
+  "openingHoursSpecification": _orari(FERIALI, ("08:30", "12:30"), ("14:30", "18:30")) + _orari(["Saturday"], ("08:30", "12:30"), ("15:00", "18:30")),
+  "sameAs": ["https://www.facebook.com/260859524374349", "https://www.instagram.com/alpimotor_vw/", AUTOSCOUT,
+             "https://maps.google.com/?cid=9734983652926809650"],
+  "department": [{
+    "@type": "AutoRepair",
+    "@id": SITO + "#service",
+    "name": "Alpimotor Volkswagen Service",
+    "description": "Officina autorizzata Volkswagen e Centro Revisioni autorizzato per auto di tutte le marche.",
+    "url": SITO + "officina-volkswagen-pinerolo.html",
+    "telephone": "+39 0121 500152",
+    "email": EMAIL,
+    "address": INDIRIZZO_LD,
+    "hasMap": "https://maps.google.com/?cid=5191970606547933665",
+    "image": SITO + "img/cover.webp",
+    "openingHoursSpecification": _orari(FERIALI, ("08:00", "12:00"), ("14:00", "18:00")),
+    "sameAs": ["https://maps.google.com/?cid=5191970606547933665"]
+  }]
+}
+LD = '<script type="application/ld+json">' + json.dumps(DATI_STRUTTURATI, ensure_ascii=False, separators=(",", ":")) + '</script>\n'
+
 # scena alpina disegnata: fa da sfondo finché non c'è la foto, e resta sotto la foto
 SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123562"/><stop offset="1" stop-color="#3f78b8"/></linearGradient>
@@ -144,7 +201,7 @@ SCENA = '''<svg class="scena" viewBox="0 0 1600 700" preserveAspectRatio="xMidYM
 pagine = {}
 
 pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a San Secondo di Pinerolo (TO)",
-  "Alpimotor a San Secondo di Pinerolo (TO): Centro ufficiale Volkswagen, Centro Revisioni e Concessionario Multimarca dal 1988. Consulenza flotte e automotive.", "index.html") + f'''
+  "Alpimotor a San Secondo di Pinerolo (TO): Centro ufficiale Volkswagen, Centro Revisioni e Concessionario Multimarca dal 1988. Consulenza flotte e automotive.", "index.html", extra=LD) + f'''
 <section class="hero">
   {SCENA}
   <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
@@ -172,8 +229,8 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <div class="sezione-testa"><h2>Cosa facciamo</h2>
   <p class="lead">Un solo indirizzo per tutta la tua mobilità: assistenza, revisione, vendita e consulenza, con lo stesso standard di qualità.</p></div>
   <div class="grid quattro">
-    {card("chiave","Centro ufficiale Volkswagen","<p>Tecnici formati dalla Casa, diagnosi ufficiale, ricambi originali e interventi in garanzia. La tua Volkswagen trattata come merita, e con la stessa cura anche le auto di altre marche.</p>","servizi.html#service","Scopri il Service")}
-    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, anche il sabato. Pre-controllo incluso e officina a due passi: esci con l'auto in regola, senza perdere tempo.</p>","servizi.html#revisioni","Come funziona")}
+    {card("chiave","Centro ufficiale Volkswagen","<p>Tecnici formati dalla Casa, diagnosi ufficiale, ricambi originali e interventi in garanzia. La tua Volkswagen trattata come merita, e con la stessa cura anche le auto di altre marche.</p>","officina-volkswagen-pinerolo.html","Scopri il Service")}
+    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, anche il sabato. Pre-controllo incluso e officina a due passi: esci con l'auto in regola, senza perdere tempo.</p>","revisione-auto-pinerolo.html","Come funziona")}
     {card("auto","Concessionario Multimarca","<p>Volkswagen nuove e usato multimarca selezionato e garantito, con valutazione della permuta e finanziamenti costruiti su di te.</p>","usato.html","Guarda l'usato")}
     {card("consulenza","Consulenza automotive","<p>Gestione flotte aziendali, ottimizzazione del parco auto e consulenza su acquisto, noleggio e costi di esercizio. Per aziende e privati.</p>","servizi.html#consulenza","Scopri la consulenza")}
   </div>
@@ -200,9 +257,10 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div></section>
 {CTA}''' + FOOT
 
-pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Assistenza ufficiale, revisioni, vendita e consulenza: tutto ciò che serve alla tua mobilità, qualunque auto guidi.") + f'''
+pagine["servizi.html"] = head("Servizi: officina Volkswagen, revisioni e vendita auto a Pinerolo | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Assistenza ufficiale, revisioni, vendita e consulenza: tutto ciò che serve alla tua mobilità, qualunque auto guidi.") + f'''
 <section class="band" id="service"><div class="wrap">
   <h2>Officina e Service</h2>
+  <p>Siamo l'officina autorizzata Volkswagen di San Secondo di Pinerolo. <a href="officina-volkswagen-pinerolo.html">Scopri come lavoriamo sulla tua Volkswagen &rarr;</a></p>
   <div class="grid">
     {card("chiave","Service Volkswagen","<p>Centro ufficiale: tagliandi secondo il piano di manutenzione Volkswagen, aggiornamenti software, richiami e interventi in garanzia.</p><ul><li>Diagnosi con strumenti ufficiali</li><li>Ricambi e lubrificanti originali</li><li>Timbro e registrazione del tagliando</li></ul>")}
     {card("auto","Assistenza multimarca","<p>Facciamo manutenzione e riparazioni anche sulle auto di altre marche: tagliandi, freni, distribuzione, climatizzatore e diagnosi elettronica.</p>")}
@@ -217,7 +275,7 @@ pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswage
     <h2>Centro Revisioni</h2>
     <p>Facciamo la revisione ministeriale in sede, su prenotazione, anche il sabato mattina e pomeriggio.</p>
     <p>Prima della prova controlliamo i punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare lo facciamo in officina, così eviti di tornare.</p>
-    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a></div>
+    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="revisione-auto-pinerolo.html">Prezzo, orari e cosa portare</a></div>
   </div>
   <div class="orario">
     <h3>Ogni quanto va fatta</h3>
@@ -269,7 +327,7 @@ pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni
 </div></section>
 {CTA}''' + FOOT
 
-pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multimarca garantite, con check-up tecnico completo, ad Alpimotor a San Secondo di Pinerolo (TO). Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
+pagine["usato.html"] = head("Auto usate garantite a Pinerolo | Alpimotor","Auto usate multimarca garantite e controllate in officina, ad Alpimotor a San Secondo di Pinerolo (TO), a pochi minuti da Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
 <section class="band"><div class="wrap due" style="align-items:start">
   <div class="fisso">
     <h2>Le vetture disponibili</h2>
@@ -297,6 +355,12 @@ pagine["usato.html"] = head("Auto usate garantite | Alpimotor","Auto usate multi
     <li><b>Te la consegniamo pronta</b><span>Trasporto, controllo nella nostra officina, garanzia e immatricolazione: pensiamo a tutto noi.</span></li>
   </ol>
 </div></section>
+<section class="band"><div class="wrap"><div class="articolo">
+  <h2>Usato garantito a Pinerolo e nel Pinerolese</h2>
+  <p>Siamo a San Secondo di Pinerolo, in Via Val Pellice 71, a pochi minuti dal centro di Pinerolo e all'ingresso della Val Pellice. Da noi vengono a cercare l'auto usata clienti da Pinerolo, Bricherasio, Luserna San Giovanni, Torre Pellice, Cavour, Villar Perosa e da tutta la Val Chisone.</p>
+  <p>Il vantaggio di comprare l'usato da un centro ufficiale Volkswagen del territorio è semplice: l'auto la controllano i tecnici della nostra officina prima della consegna, e dopo l'acquisto continui ad avere un'officina di riferimento a due passi da casa, per tagliandi, gomme e revisioni.</p>
+  <p>Cerchi una Volkswagen usata, un'auto di un'altra marca o un'auto aziendale? Passa a trovarci in salone, oppure chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> e ti diciamo subito cosa abbiamo disponibile.</p>
+</div></div></section>
 ''' + FOOT
 
 pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratici su revisione, gomme invernali e manutenzione dalla squadra di Alpimotor.","news.html") + testata("News e approfondimenti","Consigli pratici per la tua auto, spiegati in modo semplice.") + f'''
@@ -308,7 +372,7 @@ pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratic
 </div></section>
 ''' + FOOT
 
-pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | Alpimotor","Obbligo di gomme invernali o catene in Piemonte dal 15 novembre al 15 aprile: cosa sapere.","news.html") + testata("Gomme invernali: quando montarle","Le regole in breve e qualche consiglio dalla nostra officina.") + f'''
+pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | Alpimotor","Obbligo di gomme invernali o catene in Piemonte dal 15 novembre al 15 aprile: cosa sapere.","news.html", url="news-gomme-invernali.html") + testata("Gomme invernali: quando montarle","Le regole in breve e qualche consiglio dalla nostra officina.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
   <p class="data">Novembre 2026</p>
   <h2>Le date</h2>
@@ -326,7 +390,7 @@ pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | A
 </div></div></section>
 ''' + FOOT
 
-pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alpimotor","Ogni quanto si fa la revisione dell'auto, cosa si controlla e come prepararsi.","news.html") + testata("Revisione auto: scadenze e cosa si controlla","Tutto quello che serve sapere prima di prenotare.") + f'''
+pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alpimotor","Ogni quanto si fa la revisione dell'auto, cosa si controlla e come prepararsi.","news.html", url="news-revisione.html") + testata("Revisione auto: scadenze e cosa si controlla","Tutto quello che serve sapere prima di prenotare.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
   <p class="data">Novembre 2026</p>
   <h2>Ogni quanto va fatta</h2>
@@ -343,11 +407,11 @@ pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alp
   </ul>
   <h2>Come arrivare preparati</h2>
   <p>Porta il libretto di circolazione e controlla che tutte le lampadine funzionino: è il motivo più comune di esito "ripetere". Da noi facciamo un controllo prima della prova e, se serve, sistemiamo subito in officina.</p>
-  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a></div>
+  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="revisione-auto-pinerolo.html">Il nostro Centro Revisioni</a></div>
 </div></div></section>
 ''' + FOOT
 
-pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo (TO). Prenota tagliando e revisione.","contatti.html") + testata("Contatti","Siamo in Via Valpellice 71, a San Secondo di Pinerolo (TO). Chiamaci, scrivici o passa a trovarci.") + f'''
+pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, email, orari e indirizzo di Alpimotor a San Secondo di Pinerolo (TO). Prenota tagliando e revisione.","contatti.html", extra=LD) + testata("Contatti","Siamo in Via Val Pellice 71, a San Secondo di Pinerolo (TO), a pochi minuti da Pinerolo. Chiamaci, scrivici o passa a trovarci.") + f'''
 <section class="band"><div class="wrap">
   <div class="rapidi" style="margin-top:0">
     <div><div class="et">Telefono</div><a class="val" href="tel:{TEL_LINK}">{TEL}</a></div>
@@ -390,7 +454,7 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
 </div></section>
 ''' + FOOT
 
-pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sito Alpimotor.","") + testata("Informativa privacy","Come trattiamo i dati di chi visita il sito.") + f'''
+pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sito Alpimotor.","", url="privacy.html") + testata("Informativa privacy","Come trattiamo i dati di chi visita il sito.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
   <p>Titolare del trattamento: Alpimotor S.r.l., {INDIRIZZO}, {CITTA}, P.IVA IT05564840014, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <h2>Cookie</h2>
@@ -403,10 +467,104 @@ pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sit
 </div></div></section>
 ''' + FOOT
 
-pagine["404.html"] = head("Pagina non trovata | Alpimotor","","") + testata("Pagina non trovata","La pagina che cerchi non esiste più o è stata spostata.") + '''
+ZONE_TESTO = "Pinerolo, San Secondo, Bricherasio, Osasco, Prarostino, Luserna San Giovanni, Torre Pellice, Cavour, Villar Perosa e tutta la Val Chisone e la Val Pellice"
+
+pagine["revisione-auto-pinerolo.html"] = head("Revisione auto a Pinerolo, anche il sabato | Centro Revisioni Alpimotor",
+  "Centro Revisioni autorizzato a San Secondo di Pinerolo, a pochi minuti da Pinerolo: revisione auto di tutte le marche, anche il sabato, su prenotazione. Pre-controllo e officina in sede.",
+  "servizi.html", url="revisione-auto-pinerolo.html", extra=LD) + testata("Revisione auto a San Secondo di Pinerolo",
+  "Centro Revisioni autorizzato a pochi minuti da Pinerolo. Auto di tutte le marche, anche il sabato, su prenotazione.") + f'''
+<section class="band"><div class="wrap due" style="align-items:start">
+  <div>
+    <h2>Revisione in sede, senza perdere tempo</h2>
+    <p>Dal 2010 siamo Centro Revisioni autorizzato. Facciamo la revisione periodica sulle auto di tutte le marche, non solo Volkswagen, qui in Via Val Pellice 71 a San Secondo di Pinerolo.</p>
+    <p>Prima della prova facciamo un pre-controllo dei punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare, la nostra officina è a due passi: lo risolviamo subito ed esci con l'auto in regola, senza dover tornare.</p>
+    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
+  </div>
+  <div class="orario">
+    <h3>Orari Centro Revisioni</h3>
+    <table>
+      <tr><td>Lunedì - Venerdì</td><td>9:00-12:00<br>14:30-18:00</td></tr>
+      <tr><td>Sabato</td><td>9:00-12:00<br>15:00-18:00</td></tr>
+      <tr><td>Domenica</td><td>Chiuso</td></tr>
+    </table>
+    <p class="nota">Solo su prenotazione</p>
+  </div>
+</div></section>
+
+<section class="band grigio"><div class="wrap">
+  <div class="grid">
+    {card("euro","Quanto costa","<p>Il prezzo della revisione è fissato dal Ministero ed è uguale in tutti i centri autorizzati: nel 2026 è di <strong>79,02 euro</strong>, tutto compreso. Nessun costo nascosto.</p>")}
+    {card("spunta","Cosa portare","<p>Basta la <strong>carta di circolazione</strong> (il libretto). Non serve che venga l'intestatario: l'auto la può portare chiunque.</p>")}
+    {card("chiave","Ogni quanto va fatta","<p>La prima dopo <strong>4 anni</strong> dall'immatricolazione, poi <strong>ogni 2 anni</strong>, entro la fine del mese di scadenza.</p>","news-revisione.html","Scadenze e controlli")}
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="articolo">
+  <h2>Domande frequenti</h2>
+  <h3>Quanto dura la revisione?</h3>
+  <p>La prova in sé è rapida e, con la prenotazione, non si fa coda. Se vuoi, puoi aspettare da noi.</p>
+  <h3>Cosa succede se l'auto non passa?</h3>
+  <p>Se l'esito è "ripetere", hai un mese per sistemare e ripresentare l'auto. Con l'officina in sede spesso risolviamo nello stesso giorno: una lampadina, una spazzola, un pneumatico.</p>
+  <h3>Fate la revisione anche alle auto non Volkswagen?</h3>
+  <p>Sì: il Centro Revisioni lavora su auto di tutte le marche. Per veicoli diversi dalle autovetture chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> e ti diciamo se possiamo farla noi.</p>
+  <h3>Da dove arrivano i nostri clienti?</h3>
+  <p>Siamo all'ingresso della Val Pellice, a pochi minuti dal centro di Pinerolo. Vengono da noi per la revisione da {ZONE_TESTO}.</p>
+</div></div></section>
+{CTA}''' + FOOT
+
+pagine["officina-volkswagen-pinerolo.html"] = head("Officina Volkswagen a Pinerolo: tagliandi e assistenza ufficiale | Alpimotor",
+  "Alpimotor è l'officina autorizzata Volkswagen di San Secondo di Pinerolo: tagliandi, garanzia, richiami, diagnosi, gomme e carrozzeria con ricambi originali. Dal 1988.",
+  "servizi.html", url="officina-volkswagen-pinerolo.html", extra=LD) + testata("Officina Volkswagen a San Secondo di Pinerolo",
+  "Assistenza ufficiale Volkswagen a pochi minuti da Pinerolo: tecnici formati dalla Casa, ricambi originali, tempi certi.") + f'''
+<section class="band"><div class="wrap due" style="align-items:start">
+  <div>
+    <h2>La tua Volkswagen, in mani esperte</h2>
+    <p>Dal 1988 siamo il punto di riferimento Volkswagen del Pinerolese. Come officina autorizzata seguiamo il piano di manutenzione della Casa, usiamo strumenti di diagnosi ufficiali e ricambi e lubrificanti originali.</p>
+    <p>Il tagliando fatto da noi viene registrato nello storico ufficiale della vettura: è importante per la garanzia e per il valore dell'auto quando la rivendi.</p>
+    <p>Il nostro metodo è semplice: diagnosi precisa, preventivo chiaro prima di iniziare, tempi certi.</p>
+    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota il tagliando</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
+  </div>
+  <div class="orario">
+    <h3>Orari officina</h3>
+    <table>
+      <tr><td>Lunedì - Venerdì</td><td>8:00-12:00<br>14:00-18:00</td></tr>
+      <tr><td>Sabato e domenica</td><td>Chiuso</td></tr>
+    </table>
+    <p class="nota">Meglio su appuntamento</p>
+  </div>
+</div></section>
+
+<section class="band grigio"><div class="wrap">
+  <h2>Cosa facciamo in officina</h2>
+  <div class="grid">
+    {card("chiave","Tagliandi e manutenzione","<p>Manutenzione programmata secondo il piano Volkswagen, con timbro e registrazione del tagliando.</p>")}
+    {card("scudo","Garanzia e richiami","<p>Interventi in garanzia, campagne di richiamo e aggiornamenti software ufficiali.</p>")}
+    {card("spunta","Diagnosi e riparazioni","<p>Diagnosi elettronica, freni, sospensioni, distribuzione, climatizzatore, impianto elettrico. Anche su auto ibride ed elettriche.</p>")}
+    {card("gomma","Pneumatici","<p>Cambio stagionale, deposito gomme, equilibratura e convergenza, con preventivo prima di montare.</p>")}
+    {card("vernice","Carrozzeria","<p>Ripristino di carrozzeria e verniciatura con ricambi originali, anche per sinistri.</p>")}
+    {card("auto","Anche altre marche","<p>Facciamo manutenzione e riparazioni anche sulle auto di altre marche, con la stessa cura.</p>")}
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="articolo">
+  <h2>Un'officina Volkswagen vicino a casa</h2>
+  <p>Siamo in Via Val Pellice 71 a San Secondo di Pinerolo, a pochi minuti dal centro di Pinerolo. Ci scelgono automobilisti e aziende di {ZONE_TESTO}.</p>
+  <p>Nella stessa sede trovi anche il nostro <a href="revisione-auto-pinerolo.html">Centro Revisioni</a>, la vendita di <a href="usato.html">auto usate garantite</a> e di Volkswagen nuove: un solo indirizzo per tutta la tua auto.</p>
+</div></div></section>
+{CTA}''' + FOOT
+
+pagine["404.html"] = head("Pagina non trovata | Alpimotor","","", url="") + testata("Pagina non trovata","La pagina che cerchi non esiste più o è stata spostata.") + '''
 <section class="band"><div class="wrap"><div class="btns"><a class="btn primario" href="index.html">Torna alla Home</a><a class="btn vuoto" href="contatti.html">Contatti</a></div></div></section>
 ''' + FOOT
 
 for nome, html in pagine.items():
     (OUT / nome).write_text(html, encoding="utf-8")
+
+# robots.txt e sitemap.xml: aiutano Google a trovare tutte le pagine
+URL_SITEMAP = ["index.html", "servizi.html", "officina-volkswagen-pinerolo.html", "revisione-auto-pinerolo.html",
+               "usato.html", "promozioni.html", "contatti.html", "news.html", "news-revisione.html",
+               "news-gomme-invernali.html", "privacy.html"]
+righe = "".join(f"  <url><loc>{SITO if u == 'index.html' else SITO + u}</loc></url>\n" for u in URL_SITEMAP)
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + righe + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITO}sitemap.xml\n", encoding="utf-8")
 print("scritte", len(pagine), "pagine")
