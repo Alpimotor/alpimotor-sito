@@ -151,7 +151,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <div class="wrap">
     <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>
-    <p>Ogni chilometro aggiunge un capitolo. Noi facciamo in modo che sia quello giusto: assistenza su ogni marca, revisioni, vendita e consulenza, con l&rsquo;esperienza di chi fa questo mestiere da quasi quarant&rsquo;anni.</p>
+    <p>Ogni chilometro aggiunge un capitolo. Noi facciamo in modo che sia quello giusto: assistenza ufficiale, revisioni, vendita e consulenza, con l&rsquo;esperienza di chi fa questo mestiere da quasi quarant&rsquo;anni.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
