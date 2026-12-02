@@ -230,7 +230,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <p class="lead">Un solo indirizzo per tutta la tua mobilità: assistenza, revisione, vendita e consulenza, con lo stesso standard di qualità.</p></div>
   <div class="grid quattro">
     {card("chiave","Centro ufficiale Volkswagen","<p>Tecnici formati dalla Casa, diagnosi ufficiale, ricambi originali e interventi in garanzia. La tua Volkswagen trattata come merita, e con la stessa cura anche le auto di altre marche.</p>","officina-volkswagen-pinerolo.html","Scopri il Service")}
-    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, anche il sabato. Pre-controllo incluso e officina a due passi: esci con l'auto in regola, senza perdere tempo.</p>","revisione-auto-pinerolo.html","Come funziona")}
+    {card("spunta","Centro Revisioni","<p>Revisione ministeriale in sede, su prenotazione, anche il sabato. Auto di tutte le marche, tempi rapidi.</p>","revisione-auto-pinerolo.html","Come funziona")}
     {card("auto","Concessionario Multimarca","<p>Volkswagen nuove e usato multimarca selezionato e garantito, con valutazione della permuta e finanziamenti costruiti su di te.</p>","usato.html","Guarda l'usato")}
     {card("consulenza","Consulenza automotive","<p>Gestione flotte aziendali, ottimizzazione del parco auto e consulenza su acquisto, noleggio e costi di esercizio. Per aziende e privati.</p>","servizi.html#consulenza","Scopri la consulenza")}
   </div>
@@ -274,7 +274,7 @@ pagine["servizi.html"] = head("Servizi: officina Volkswagen, revisioni e vendita
   <div>
     <h2>Centro Revisioni</h2>
     <p>Facciamo la revisione ministeriale in sede, su prenotazione, anche il sabato mattina e pomeriggio.</p>
-    <p>Prima della prova controlliamo i punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare lo facciamo in officina, così eviti di tornare.</p>
+    <p>L'auto deve arrivare in ordine: nessuna spia accesa sul cruscotto, luci funzionanti, pneumatici in buono stato, tergicristalli efficienti. Se hai un dubbio, fai controllare l'auto qualche giorno prima.</p>
     <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="revisione-auto-pinerolo.html">Prezzo, orari e cosa portare</a></div>
   </div>
   <div class="orario">
@@ -406,7 +406,7 @@ pagine["news-revisione.html"] = head("Revisione auto: scadenze e controlli | Alp
     <li>Telaio, carrozzeria e dati del libretto</li>
   </ul>
   <h2>Come arrivare preparati</h2>
-  <p>Porta il libretto di circolazione e controlla che tutte le lampadine funzionino: è il motivo più comune di esito "ripetere". Da noi facciamo un controllo prima della prova e, se serve, sistemiamo subito in officina.</p>
+  <p>Porta il libretto di circolazione e controlla che tutte le lampadine funzionino: è il motivo più comune di esito "ripetere". Assicurati anche che sul cruscotto non ci siano spie accese: l'auto deve presentarsi alla revisione senza problemi.</p>
   <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="revisione-auto-pinerolo.html">Il nostro Centro Revisioni</a></div>
 </div></div></section>
 ''' + FOOT
@@ -470,14 +470,14 @@ pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sit
 ZONE_TESTO = "Pinerolo, San Secondo, Bricherasio, Osasco, Prarostino, Luserna San Giovanni, Torre Pellice, Cavour, Villar Perosa e tutta la Val Chisone e la Val Pellice"
 
 pagine["revisione-auto-pinerolo.html"] = head("Revisione auto a Pinerolo, anche il sabato | Centro Revisioni Alpimotor",
-  "Centro Revisioni autorizzato a San Secondo di Pinerolo, a pochi minuti da Pinerolo: revisione auto di tutte le marche, anche il sabato, su prenotazione. Pre-controllo e officina in sede.",
+  "Centro Revisioni autorizzato a San Secondo di Pinerolo, a pochi minuti da Pinerolo: revisione auto di tutte le marche, anche il sabato, su prenotazione. Auto di tutte le marche.",
   "servizi.html", url="revisione-auto-pinerolo.html", extra=LD) + testata("Revisione auto a San Secondo di Pinerolo",
   "Centro Revisioni autorizzato a pochi minuti da Pinerolo. Auto di tutte le marche, anche il sabato, su prenotazione.") + f'''
 <section class="band"><div class="wrap due" style="align-items:start">
   <div>
     <h2>Revisione in sede, senza perdere tempo</h2>
     <p>Dal 2010 siamo Centro Revisioni autorizzato. Facciamo la revisione periodica sulle auto di tutte le marche, non solo Volkswagen, qui in Via Val Pellice 71 a San Secondo di Pinerolo.</p>
-    <p>Prima della prova facciamo un pre-controllo dei punti che più spesso fanno rimandare un'auto: luci, pneumatici, freni, tergicristalli. Se c'è qualcosa da sistemare, la nostra officina è a due passi: lo risolviamo subito ed esci con l'auto in regola, senza dover tornare.</p>
+    <p>L'auto deve presentarsi alla revisione in ordine: <strong>nessuna spia accesa</strong> sul cruscotto, luci e frecce funzionanti, pneumatici in buono stato, tergicristalli e clacson efficienti. Se hai un dubbio, fai controllare l'auto qualche giorno prima della prenotazione.</p>
     <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota la revisione</a><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a></div>
   </div>
   <div class="orario">
@@ -504,7 +504,7 @@ pagine["revisione-auto-pinerolo.html"] = head("Revisione auto a Pinerolo, anche 
   <h3>Quanto dura la revisione?</h3>
   <p>La prova in sé è rapida e, con la prenotazione, non si fa coda. Se vuoi, puoi aspettare da noi.</p>
   <h3>Cosa succede se l'auto non passa?</h3>
-  <p>Se l'esito è "ripetere", hai un mese per sistemare e ripresentare l'auto. Con l'officina in sede spesso risolviamo nello stesso giorno: una lampadina, una spazzola, un pneumatico.</p>
+  <p>Se l'esito è "ripetere", hai un mese per sistemare il problema e ripresentare l'auto. Per evitarlo, controlla prima che non ci siano spie accese e che luci, gomme e tergicristalli siano a posto.</p>
   <h3>Fate la revisione anche alle auto non Volkswagen?</h3>
   <p>Sì: il Centro Revisioni lavora su auto di tutte le marche. Per veicoli diversi dalle autovetture chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> e ti diciamo se possiamo farla noi.</p>
   <h3>Da dove arrivano i nostri clienti?</h3>
