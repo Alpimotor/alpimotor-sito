@@ -151,7 +151,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
   <div class="wrap">
     <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>
-    <p>Dalla prima auto alla flotta aziendale, ogni chilometro merita esperienza vera. Tecnologia Volkswagen, competenza certificata e un servizio che ti fa sentire sempre in buone mani.</p>
+    <p>Ogni chilometro aggiunge un capitolo. Noi facciamo in modo che sia quello giusto: assistenza su ogni marca, revisioni, vendita e consulenza, con l&rsquo;esperienza di chi fa questo mestiere da quasi quarant&rsquo;anni.</p>
     <div class="btns">
       <a class="btn bianco" href="contatti.html#prenota">Prenota tagliando o revisione</a>
       <a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a>
@@ -182,7 +182,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 <section class="band grigio"><div class="wrap due">
   <div>
     <h2>Dal 1988, la differenza si sente su strada</h2>
-    <p>Da quasi quarant'anni Alpimotor è il punto di riferimento del Pinerolese per chi cerca competenza e affidabilità. Una squadra di 12 professionisti tra tecnici, consulenti e specialisti, aggiornati sugli standard Volkswagen e sulle tecnologie più recenti, dall'ibrido all'elettrico.</p>
+    <p>Da quasi quarant'anni Alpimotor è il punto di riferimento del Pinerolese per chi cerca competenza e affidabilità. Una squadra di 12 professionisti tra tecnici, consulenti e specialisti, con competenza su ogni marca e sulle tecnologie più recenti, dall'ibrido all'elettrico.</p>
     <p>Il nostro metodo è semplice: diagnosi precisa, preventivo chiaro, tempi certi. Niente sorprese, solo un'auto che lavora per te ogni giorno.</p>
     <div class="btns"><a class="btn primario" href="contatti.html">Vieni a trovarci</a></div>
   </div>
@@ -200,7 +200,7 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 </div></section>
 {CTA}''' + FOOT
 
-pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Assistenza ufficiale, revisioni, vendita e consulenza: tutto ciò che serve alla tua mobilità, con standard Volkswagen.") + f'''
+pagine["servizi.html"] = head("Servizi | Alpimotor", "Centro ufficiale Volkswagen, revisioni, carrozzeria, pneumatici, vendita, consulenza flotte e automotive ad Alpimotor, San Secondo di Pinerolo (TO).", "servizi.html") + testata("I nostri servizi","Assistenza ufficiale, revisioni, vendita e consulenza: tutto ciò che serve alla tua mobilità, qualunque auto guidi.") + f'''
 <section class="band" id="service"><div class="wrap">
   <h2>Officina e Service</h2>
   <div class="grid">
