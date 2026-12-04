@@ -205,6 +205,8 @@ pagine["index.html"] = head("Alpimotor | Service Volkswagen, Revisioni e Auto a 
 <section class="hero">
   {SCENA}
   <img class="foto" src="img/cover.webp" alt="" onerror="this.remove()">
+  <video class="foto video-hero" muted loop playsinline preload="none" poster="img/cover.webp" data-src="video/hero-id4.mp4" aria-hidden="true" tabindex="-1"></video>
+  <button class="video-pausa" type="button" hidden aria-label="Metti in pausa il video">Pausa</button>
   <div class="wrap">
     <p class="marchio-vw">Centro ufficiale Volkswagen &middot; Centro Revisioni &middot; Concessionario Multimarca</p>
     <h1>La tua storia su strada, dal 1988.</h1>

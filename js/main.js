@@ -24,6 +24,29 @@
     aggiorna();
   });
 
+  // video della Home: parte da solo, muto e in loop. Non si carica per chi ha chiesto
+  // meno animazioni, ha il risparmio dati attivo o una connessione lenta: resta la foto.
+  const video = document.querySelector('.video-hero');
+  if (video) {
+    const conn = navigator.connection || {};
+    const lento = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
+    const menoMoto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lento || menoMoto) {
+      video.remove();
+    } else {
+      const tasto = document.querySelector('.video-pausa');
+      video.src = video.dataset.src;
+      video.muted = true;
+      video.addEventListener('playing', () => { video.classList.add('attivo'); if (tasto) tasto.hidden = false; });
+      const p = video.play();
+      if (p && p.catch) p.catch(() => video.remove());
+      if (tasto) tasto.addEventListener('click', () => {
+        if (video.paused) { video.play(); tasto.textContent = 'Pausa'; tasto.setAttribute('aria-label', 'Metti in pausa il video'); }
+        else { video.pause(); tasto.textContent = 'Play'; tasto.setAttribute('aria-label', 'Riprendi il video'); }
+      });
+    }
+  }
+
   // anno corrente nel copyright, così non va più aggiornato a mano
   document.querySelectorAll('.anno').forEach(el => { el.textContent = new Date().getFullYear(); });
 
