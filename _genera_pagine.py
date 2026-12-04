@@ -394,8 +394,8 @@ pagine["usato.html"] = head("Auto usate garantite a Pinerolo | Alpimotor","Auto 
   </ol>
 </div></section>
 <section class="band"><div class="wrap"><div class="articolo">
-  <h2>Usato garantito a Pinerolo e nel Pinerolese</h2>
-  <p>Siamo a San Secondo di Pinerolo, in Via Val Pellice 71, a pochi minuti dal centro di Pinerolo e all'ingresso della Val Pellice. Da noi vengono a cercare l'auto usata clienti da Pinerolo, Bricherasio, Luserna San Giovanni, Torre Pellice, Cavour, Villar Perosa e da tutta la Val Chisone.</p>
+  <h2>Usato garantito a San Secondo di Pinerolo</h2>
+  <p>Siamo a San Secondo di Pinerolo, in Via Val Pellice 71, a pochi minuti dal centro di Pinerolo e all'ingresso della Val Pellice.</p>
   <p>Il vantaggio di comprare l'usato da un centro ufficiale Volkswagen del territorio è semplice: l'auto la controllano i tecnici della nostra officina prima della consegna, e dopo l'acquisto continui ad avere un'officina di riferimento a due passi da casa, per tagliandi, gomme e revisioni.</p>
   <p>Cerchi una Volkswagen usata, un'auto di un'altra marca o un'auto aziendale? Passa a trovarci in salone, oppure chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> e ti diciamo subito cosa abbiamo disponibile.</p>
 </div></div></section>
