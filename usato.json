@@ -16,6 +16,18 @@
     },
     {
       "marca": "Volkswagen",
+      "modello": "Golf",
+      "versione": "1.5 TSI EVO R-Line 150 CV",
+      "immatricolazione": "04/2021",
+      "km": 48000,
+      "prezzo": 23900,
+      "alimentazione": "Benzina",
+      "cambio": "Manuale",
+      "foto": "",
+      "annuncio": "https://www.autoscout24.it/annunci/volkswagen-golf-golf-viii-2020-1-5-tsi-evo-r-line-150cv-benzina-argento-cat_ma74mo2084-03e8ffd8-e030-4a01-8e55-4dbe88e8e64f"
+    },
+    {
+      "marca": "Volkswagen",
       "modello": "ID.3",
       "versione": "58 kWh Pro Performance",
       "immatricolazione": "06/2022",
