@@ -1,0 +1,29 @@
+# Quando cambia usato.json (o lo script delle pagine) rigenera gli HTML e li salva.
+# Così le auto si possono aggiornare anche modificando usato.json direttamente su GitHub.
+name: Rigenera pagine
+on:
+  push:
+    branches: [main]
+    paths: ["usato.json", "_genera_pagine.py", "img/usato/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _genera_pagine.py
+      - name: Salva le pagine aggiornate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A *.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "nessuna modifica"; exit 0; fi
+          git commit -m "Pagine rigenerate da usato.json"
+          git push
+          # i push fatti con GITHUB_TOKEN non fanno ripartire GitHub Pages: lo chiediamo esplicitamente
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

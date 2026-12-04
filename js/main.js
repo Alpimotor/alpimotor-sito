@@ -10,6 +10,20 @@
     });
   }
 
+  // vetrina usato: frecce per far scorrere le schede (su telefono si scorre col dito)
+  document.querySelectorAll('.carosello').forEach(lista => {
+    const frecce = lista.parentElement.querySelectorAll('.freccia');
+    const passo = () => (lista.querySelector('.auto')?.offsetWidth || 300) + 18;
+    const aggiorna = () => {
+      const fine = lista.scrollWidth - lista.clientWidth - 4;
+      frecce.forEach(f => { f.disabled = f.dataset.dir < 0 ? lista.scrollLeft <= 4 : lista.scrollLeft >= fine; });
+    };
+    frecce.forEach(f => f.addEventListener('click', () => lista.scrollBy({ left: f.dataset.dir * passo(), behavior: 'smooth' })));
+    lista.addEventListener('scroll', aggiorna, { passive: true });
+    window.addEventListener('resize', aggiorna);
+    aggiorna();
+  });
+
   // anno corrente nel copyright, così non va più aggiornato a mano
   document.querySelectorAll('.anno').forEach(el => { el.textContent = new Date().getFullYear(); });
 
