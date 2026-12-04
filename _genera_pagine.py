@@ -407,7 +407,7 @@ pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratic
 <section class="band"><div class="wrap">
   <div class="grid">
     {card("gomma","Gomme nuove: davanti o dietro?","<p class='data'>Dicembre 2026 &middot; Parola d'officina #01</p><p>Se cambi solo due gomme, dove vanno quelle nuove? Quasi tutti rispondono davanti, ma la risposta giusta è un'altra.</p>","news-gomme-nuove-davanti-o-dietro.html","Leggi")}
-    {card("gomma","Gomme invernali: quando montarle","<p class='data'>Novembre 2026</p><p>Le date dell'obbligo in Piemonte e cosa conviene sapere sulle gomme quattro stagioni.</p>","news-gomme-invernali.html","Leggi")}
+    {card("gomma","Gomme d'inverno: la guida della nostra officina","<p class='data'>Dicembre 2026</p><p>Obbligo dal 15 novembre, battistrada, invernali o quattro stagioni, pressione e i trucchi dei nostri tecnici.</p>","news-gomme-invernali.html","Leggi")}
     {card("spunta","Revisione auto: scadenze e cosa si controlla","<p class='data'>Novembre 2026</p><p>Ogni quanto va fatta, cosa succede se la salti e come prepararti per passarla al primo colpo.</p>","news-revisione.html","Leggi")}
   </div>
 </div></section>
@@ -459,21 +459,73 @@ pagine["news-gomme-nuove-davanti-o-dietro.html"] = head("Gomme nuove: davanti o 
 </div></div></section>
 ''' + FOOT
 
-pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | Alpimotor","Obbligo di gomme invernali o catene in Piemonte dal 15 novembre al 15 aprile: cosa sapere.","news.html", url="news-gomme-invernali.html") + testata("Gomme invernali: quando montarle","Le regole in breve e qualche consiglio dalla nostra officina.") + f'''
+pagine["news-gomme-invernali.html"] = head("Gomme d'inverno: la guida della nostra officina | Alpimotor","Obbligo dal 15 novembre al 15 aprile, battistrada, invernali o quattro stagioni, pressione e i consigli dei tecnici Alpimotor di San Secondo di Pinerolo.","news.html", url="news-gomme-invernali.html") + testata("Gomme d'inverno: la guida della nostra officina","Regole, battistrada, pressione e qualche trucco del mestiere, spiegati come li spieghiamo al banco accettazione.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
-  <p class="data">Novembre 2026</p>
-  <h2>Le date</h2>
-  <p>Su gran parte delle strade del Piemonte, comprese molte della Città metropolitana di Torino, dal <strong>15 novembre al 15 aprile</strong> bisogna avere gomme invernali montate oppure catene a bordo. Le date precise e le strade interessate le decidono gli enti proprietari delle strade con le loro ordinanze, quindi conviene controllare i cartelli sul percorso.</p>
-  <p>Chi monta le gomme invernali ha un mese di margine: si possono montare dal 15 ottobre e tenere fino al 15 maggio.</p>
-  <h2>Gomme invernali o quattro stagioni?</h2>
-  <p>Le quattro stagioni con la marcatura M+S e il simbolo della montagna con il fiocco di neve valgono come invernali. Per chi sale spesso in valle o in montagna, una gomma invernale vera resta la scelta più sicura su neve e ghiaccio.</p>
-  <h2>I nostri consigli</h2>
+  <p class="data">Dicembre 2026 &middot; 5 minuti di lettura</p>
+  <p>Ogni anno, tra fine ottobre e metà novembre, il telefono dell'officina suona più spesso del solito: &laquo;Quando devo montare le invernali?&raquo;, &laquo;Le mie gomme durano ancora un inverno?&raquo;, &laquo;Le quattro stagioni vanno bene?&raquo;. Abbiamo messo per iscritto le risposte che diamo tutti i giorni ai nostri clienti, così te le puoi leggere con calma.</p>
+
+  <div class="riquadro">
+    <h3>In breve</h3>
+    <ul>
+      <li>Obbligo di gomme invernali o catene a bordo dal <strong>15 novembre al 15 aprile</strong>, sulle strade indicate dai cartelli.</li>
+      <li>Battistrada minimo per legge <strong>1,6 mm</strong>, ma sulla neve sotto i <strong>4 mm</strong> la gomma invernale lavora male.</li>
+      <li>Controlla la <strong>pressione</strong> una volta al mese, a gomme fredde: con il freddo scende.</li>
+      <li>Gomme con più di <strong>5-6 anni</strong>: anche se il battistrada c'è, la mescola si indurisce.</li>
+    </ul>
+  </div>
+
+  <h2>Le regole: dal 15 novembre al 15 aprile</h2>
+  <p>In Italia l'obbligo vale dal <strong>15 novembre al 15 aprile</strong> sulle strade dove l'ente proprietario (Comune, Città metropolitana, ANAS, società autostradali) lo ha deciso con un'ordinanza. Qui da noi riguarda buona parte delle strade provinciali e tutte quelle che salgono in valle, quindi il consiglio pratico è semplice: <strong>considera l'obbligo sempre attivo</strong> e guarda i cartelli lungo il percorso.</p>
+  <p>Per essere in regola hai due strade: gomme invernali montate (o quattro stagioni omologate per l'inverno, con la sigla <strong>M+S</strong> sul fianco) oppure <strong>catene o calze da neve a bordo</strong>, adatte alla misura delle tue gomme.</p>
+  <p>Chi viene fermato senza l'una o l'altra cosa rischia una multa che fuori dai centri abitati parte da 87 euro, e può essere obbligato a fermarsi finché l'auto non è in regola.</p>
+  <h3>Il mese di tolleranza e il codice di velocità</h3>
+  <p>Molte gomme invernali hanno un codice di velocità più basso di quello scritto sul libretto (per esempio una &laquo;T&raquo;, 190 km/h, al posto di una &laquo;V&raquo;). È permesso, purché il codice non sia sotto la &laquo;Q&raquo; (160 km/h), ma <strong>solo dal 15 ottobre al 15 maggio</strong>. Se a giugno giri ancora con quelle gomme la multa è molto più pesante, oltre 400 euro, con il ritiro del libretto. Se invece le tue invernali hanno lo stesso codice del libretto, puoi tenerle tutto l'anno: è consentito, anche se d'estate si consumano in fretta e frenano peggio.</p>
+
+  <h2>Quanto battistrada serve davvero</h2>
+  <p>Per il Codice della Strada il minimo è <strong>1,6 mm</strong>. Ma è un limite legale, non un limite di sicurezza: una gomma invernale funziona perché le lamelle del battistrada &laquo;mordono&raquo; la neve, e sotto i <strong>4 mm</strong> quelle lamelle sono quasi sparite. Noi in officina, quando misuriamo 4 mm o meno su una invernale, consigliamo di cambiarla prima dell'inverno.</p>
+  <p>Per controllarla da solo cerca nei canali del battistrada i piccoli &laquo;dentini&raquo; in rilievo (gli indicatori di usura): quando il battistrada arriva alla loro altezza la gomma è a 1,6 mm ed è da cambiare subito. Molte invernali hanno anche un secondo indicatore, spesso a forma di fiocco di neve, che segnala i 4 mm.</p>
+  <h3>Guarda anche l'età</h3>
+  <p>Sul fianco c'è la sigla DOT con quattro cifre: sono settimana e anno di produzione. <strong>4721</strong> vuol dire 47ª settimana del 2021. Dopo 5-6 anni la gomma si indurisce, tiene meno sul freddo e sul bagnato, anche se a vederla sembra ancora buona.</p>
+
+  <h2>Quando cambiarle</h2>
+  <p>La regola che usano i gommisti è quella dei <strong>7 gradi</strong>: quando le temperature restano stabilmente sotto i 7 °C, soprattutto la mattina presto, la gomma estiva diventa rigida e perde aderenza, quella invernale invece lavora meglio. Da noi succede di solito tra fine ottobre e inizio novembre. In primavera vale il contrario: quando le minime restano sopra i 7 °C, si torna alle estive.</p>
+  <p>Un consiglio da chi vede l'agenda dell'officina: <strong>non aspettare la prima nevicata</strong>. Quel giorno chiamano tutti insieme e i tempi di attesa si allungano. Chi prenota a fine ottobre trova posto subito.</p>
+
+  <h2>Invernali, quattro stagioni o catene?</h2>
+  <p>Non c'è una risposta uguale per tutti: dipende da dove guidi e da quanti chilometri fai. Il nostro modo di ragionare è questo.</p>
   <ul>
-    <li>Controlla il battistrada: sotto i 4 mm una gomma invernale perde molta presa sulla neve.</li>
-    <li>Guarda la data di produzione sul fianco (le 4 cifre DOT): dopo 5-6 anni la mescola si indurisce.</li>
-    <li>Le gomme estive che smonti le possiamo tenere noi in deposito fino alla primavera.</li>
+    <li><strong>Sali spesso in valle o in montagna</strong>, per lavoro o per sciare: scegli le <strong>invernali vere</strong>, con il simbolo della montagna a tre punte e il fiocco di neve. Su neve fresca e ghiaccio fanno la differenza, e la differenza si misura in metri di frenata.</li>
+    <li><strong>Giri soprattutto in pianura</strong>, tra Pinerolo e Torino, e in montagna ci vai qualche volta: una buona <strong>quattro stagioni</strong> con il simbolo del fiocco di neve è un compromesso sensato. Risparmi i due cambi all'anno, ma accetti qualche prestazione in meno sia d'estate sia sulla neve vera.</li>
+    <li><strong>Solo catene a bordo</strong>: sono in regola, ma servono per un tratto con neve, non per guidare tutto l'inverno. Sotto lo zero, sull'asfalto asciutto, una gomma estiva resta rigida e frena peggio.</li>
   </ul>
-  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota il cambio gomme</a></div>
+  <p>Una cosa che in tanti scoprono troppo tardi: <strong>non su tutte le auto si possono montare le catene</strong>. Su diversi modelli, soprattutto con cerchi grandi, il libretto di uso e manutenzione lo vieta o ammette solo certe misure. Controlla, oppure chiedi a noi, e prova a montarle una volta nel cortile di casa, non al buio sul ciglio della strada.</p>
+
+  <h2>Pressione: il controllo che quasi nessuno fa</h2>
+  <p>Con il freddo l'aria nelle gomme si contrae: in pratica la pressione scende di circa <strong>0,1 bar ogni 10 gradi</strong> in meno. Una gomma gonfiata a settembre, a dicembre è quasi sempre bassa. Gomme sgonfie vogliono dire più consumo di carburante, usura sui bordi e una macchina che risponde peggio nelle curve.</p>
+  <ul>
+    <li>Controllala <strong>una volta al mese</strong> e prima di un viaggio, a gomme fredde (cioè prima di aver fatto chilometri).</li>
+    <li>I valori giusti per la tua auto sono su un'etichetta nello sportellino del carburante o sul montante della porta del guidatore, non sul fianco della gomma.</li>
+    <li>Se la tua auto ha la spia della pressione, dopo aver corretto i valori o cambiato le gomme va fatta la <strong>taratura dal menu</strong> dell'auto. Al cambio gomme la facciamo noi.</li>
+  </ul>
+
+  <h2>I consigli dei nostri tecnici</h2>
+  <ul>
+    <li><strong>Il dado antifurto.</strong> Se i cerchi hanno un bullone antifurto, tieni la sua chiave in macchina, nel vano della ruota di scorta o nel portaoggetti. Senza quella chiave nessuno, nemmeno noi, smonta la ruota in pochi minuti.</li>
+    <li><strong>Ricontrolla il serraggio</strong> dei bulloni dopo i primi 50-100 km dal cambio gomme: è una buona abitudine, soprattutto con cerchi in lega.</li>
+    <li><strong>Buche e marciapiedi.</strong> Dopo una botta forte, se il volante non è più dritto o senti vibrazioni, serve un controllo di convergenza ed equilibratura: una gomma che lavora storta si mangia in pochi mesi.</li>
+    <li><strong>Consumo storto.</strong> Se un lato della gomma è più consumato dell'altro, non è la gomma: è l'assetto. Meglio scoprirlo prima di comprarne di nuove.</li>
+    <li><strong>Deposito gomme.</strong> Le gomme che smonti le possiamo tenere noi fino alla prossima stagione, pulite e conservate nel modo giusto. Niente più gomme in cantina o sul balcone.</li>
+  </ul>
+
+  <h2>Cosa facciamo quando porti l'auto per il cambio gomme</h2>
+  <p>Non ci limitiamo a svitare e riavvitare. Misuriamo il battistrada e controlliamo la data di produzione, equilibriamo le ruote, regoliamo la pressione, ripristiniamo il sistema di controllo pressione e, se vediamo un consumo strano, te lo diciamo prima di fare qualsiasi altra cosa. Se le gomme sono da cambiare, ti facciamo il <strong>preventivo prima di montare</strong>, senza sorprese.</p>
+
+  <div class="riquadro">
+    <h3>Prenota il cambio gomme</h3>
+    <p>Chiamaci allo <a href="tel:+390121500152">0121 500152</a>, scrivi a <a href="mailto:alpimotor@alpimotor.it?subject=Prenotazione%20cambio%20gomme">alpimotor@alpimotor.it</a> oppure usa il modulo online. Ti aspettiamo in Via Val Pellice 71 a San Secondo di Pinerolo.</p>
+    <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota online</a><a class="btn vuoto" href="tel:+390121500152">Chiama l'officina</a></div>
+  </div>
+  <p class="nota-fonti">Le regole riportate valgono per l'Italia e sono aggiornate a dicembre 2026. Date e strade con obbligo possono cambiare con le ordinanze locali: fai sempre fede ai cartelli.</p>
 </div></div></section>
 ''' + FOOT
 
