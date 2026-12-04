@@ -30,7 +30,7 @@ ICONE = {
  "vernice": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h36v14H10z"/><path d="M46 19h8v14H30v8"/><rect x="25" y="41" width="10" height="16" rx="2"/></svg>',
 }
 
-def head(titolo, descr, pagina, url=None, extra=""):
+def head(titolo, descr, pagina, url=None, extra="", img="img/cover.webp"):
     # url: indirizzo canonico della pagina (di solito coincide con la voce di menu)
     # extra: righe aggiuntive nell'<head>, ad esempio i dati strutturati
     url = pagina if url is None else url
@@ -38,7 +38,7 @@ def head(titolo, descr, pagina, url=None, extra=""):
     meta_seo = (f'<link rel="canonical" href="{canon}">\n<meta property="og:type" content="website">\n'
                 f'<meta property="og:site_name" content="Alpimotor">\n<meta property="og:locale" content="it_IT">\n'
                 f'<meta property="og:title" content="{titolo}">\n<meta property="og:description" content="{descr}">\n'
-                f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITO}img/cover.webp">\n'
+                f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITO}{img}">\n'
                 if canon else '<meta name="robots" content="noindex">\n')
     nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h==pagina else ""}>{t}</a></li>' for h,t in MENU)
     return f'''<!doctype html>
@@ -406,10 +406,57 @@ pagine["usato.html"] = head("Auto usate garantite a Pinerolo | Alpimotor","Auto 
 pagine["news.html"] = head("News e approfondimenti | Alpimotor","Consigli pratici su revisione, gomme invernali e manutenzione dalla squadra di Alpimotor.","news.html") + testata("News e approfondimenti","Consigli pratici per la tua auto, spiegati in modo semplice.") + f'''
 <section class="band"><div class="wrap">
   <div class="grid">
+    {card("gomma","Gomme nuove: davanti o dietro?","<p class='data'>Dicembre 2026 &middot; Parola d'officina #01</p><p>Se cambi solo due gomme, dove vanno quelle nuove? Quasi tutti rispondono davanti, ma la risposta giusta è un'altra.</p>","news-gomme-nuove-davanti-o-dietro.html","Leggi")}
     {card("gomma","Gomme invernali: quando montarle","<p class='data'>Novembre 2026</p><p>Le date dell'obbligo in Piemonte e cosa conviene sapere sulle gomme quattro stagioni.</p>","news-gomme-invernali.html","Leggi")}
     {card("spunta","Revisione auto: scadenze e cosa si controlla","<p class='data'>Novembre 2026</p><p>Ogni quanto va fatta, cosa succede se la salti e come prepararti per passarla al primo colpo.</p>","news-revisione.html","Leggi")}
   </div>
 </div></section>
+''' + FOOT
+
+# Rubrica "Parola d'officina": un articolo per ogni episodio pubblicato sui social.
+LD_GOMME_DIETRO = '<script type="application/ld+json">' + json.dumps({
+  "@context": "https://schema.org", "@type": "Article",
+  "headline": "Gomme nuove: davanti o dietro?",
+  "description": "Se cambi solo due gomme, quelle nuove vanno montate dietro, anche sulle auto a trazione anteriore. Ecco perché.",
+  "image": SITO + "img/news/gomme-davanti-o-dietro-1.webp",
+  "datePublished": "2026-12-04", "inLanguage": "it-IT",
+  "mainEntityOfPage": SITO + "news-gomme-nuove-davanti-o-dietro.html",
+  "author": {"@id": SITO + "#alpimotor"}, "publisher": {"@id": SITO + "#alpimotor"}
+}, ensure_ascii=False, separators=(",", ":")) + '</script>\n'
+
+pagine["news-gomme-nuove-davanti-o-dietro.html"] = head("Gomme nuove: davanti o dietro? | Alpimotor Pinerolo",
+  "Cambi solo due gomme? Quelle nuove vanno montate dietro, anche sulle auto a trazione anteriore. La spiegazione della nostra officina di San Secondo di Pinerolo.",
+  "news.html", url="news-gomme-nuove-davanti-o-dietro.html", extra=LD_GOMME_DIETRO, img="img/news/gomme-davanti-o-dietro-1.webp") + testata("Gomme nuove: davanti o dietro?","Parola d'officina #01: la risposta giusta in un minuto, direttamente dalla nostra officina.") + f'''
+<section class="band"><div class="wrap"><div class="articolo">
+  <p class="data">Dicembre 2026 &middot; Parola d'officina #01</p>
+  <p>È una domanda che sentiamo spesso in accettazione: <strong>se cambio solo due gomme, quelle nuove le monto davanti o dietro?</strong></p>
+  <p>Quasi tutti rispondono "davanti", perché lì si sterza, si frena e, sulla maggior parte delle auto, c'è anche la trazione. Sembra logico, ed è proprio per questo che le gomme davanti si consumano prima. Ma la risposta giusta è un'altra.</p>
+
+  <h2>La risposta: le gomme migliori vanno sempre dietro</h2>
+  <p>Le due gomme nuove, o comunque quelle con più battistrada, vanno montate <strong>sull'asse posteriore</strong>. Vale anche per le auto a trazione anteriore, cioè la maggior parte delle utilitarie e delle compatte, Volkswagen comprese. Lo raccomandano i principali produttori di pneumatici, come Michelin, Continental e Pirelli.</p>
+  <figure class="fig-articolo"><img src="img/news/gomme-davanti-o-dietro-2.webp" alt="Illustrazione: auto vista dall'alto con le gomme nuove montate sull'asse posteriore" width="720" height="900" loading="lazy"><figcaption>Davanti decidi la direzione, dietro tieni l'auto in strada.</figcaption></figure>
+
+  <h2>Il perché: in curva, sul bagnato</h2>
+  <p>La differenza si vede quando l'asfalto è viscido, per esempio in una curva sotto la pioggia. Una gomma con poco battistrada smaltisce peggio l'acqua e perde aderenza prima di una nuova. Conta quindi <strong>quale asse perde aderenza per primo</strong>:</p>
+  <ul>
+    <li><strong>Se le gomme consumate sono davanti</strong>, l'auto tende ad allargare la curva (si chiama <em>sottosterzo</em>). Lo senti arrivare e, d'istinto, correggi rallentando: la situazione si riprende.</li>
+    <li><strong>Se le gomme consumate sono dietro</strong>, il posteriore scappa e l'auto si gira (<em>sovrasterzo</em>). Succede di colpo ed è molto più difficile da controllare, anche per un guidatore esperto.</li>
+  </ul>
+  <figure class="fig-articolo"><img src="img/news/gomme-davanti-o-dietro-3.webp" alt="Illustrazione: confronto tra gomme consumate davanti (l'auto allarga la curva) e consumate dietro (l'auto si gira)" width="720" height="900" loading="lazy"></figure>
+  <p>Con le gomme migliori dietro, l'auto resta stabile e prevedibile anche quando la strada è bagnata. Sulle nostre strade, tra Pinerolo, la Val Pellice e la Val Chisone, d'inverno capita spesso.</p>
+
+  <h2>Due cose da sapere in più</h2>
+  <ul>
+    <li><strong>Il battistrada:</strong> il minimo di legge è 1,6 mm, ma sul bagnato l'aderenza cala molto prima. Per le gomme invernali consigliamo di non scendere sotto i 4 mm.</li>
+    <li><strong>Trazione integrale (come le Volkswagen 4MOTION):</strong> qui conviene cambiare tutte e quattro le gomme insieme, perché gomme molto diverse tra i due assi possono affaticare la trasmissione. Se hai un dubbio, chiedici prima di comprarle.</li>
+  </ul>
+
+  <h2>Il consiglio dell'officina</h2>
+  <p>Hai un dubbio sulle tue gomme? Passa da noi in Via Val Pellice 71 a San Secondo di Pinerolo, a pochi minuti da Pinerolo: <strong>controlliamo battistrada e pressione e ti diciamo come montarle</strong>. Se servono gomme nuove ti facciamo un preventivo prima di montare, e le gomme che smonti le possiamo tenere noi in deposito.</p>
+  <p>Chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> o scrivici su <a href="https://wa.me/393316361447">WhatsApp al 331 6361447</a>.</p>
+  <div class="btns"><a class="btn primario" href="contatti.html#prenota">Prenota il controllo gomme</a><a class="btn vuoto" href="officina-volkswagen-pinerolo.html">La nostra officina</a></div>
+  <p class="data" style="margin-top:2em">Ogni mercoledì una nuova "Parola d'officina": la trovi anche su <a href="https://www.instagram.com/alpimotor_vw/">Instagram</a> e <a href="https://www.facebook.com/260859524374349">Facebook</a>.</p>
+</div></div></section>
 ''' + FOOT
 
 pagine["news-gomme-invernali.html"] = head("Gomme invernali: quando montarle | Alpimotor","Obbligo di gomme invernali o catene in Piemonte dal 15 novembre al 15 aprile: cosa sapere.","news.html", url="news-gomme-invernali.html") + testata("Gomme invernali: quando montarle","Le regole in breve e qualche consiglio dalla nostra officina.") + f'''
@@ -602,7 +649,7 @@ for nome, html in pagine.items():
 
 # robots.txt e sitemap.xml: aiutano Google a trovare tutte le pagine
 URL_SITEMAP = ["index.html", "servizi.html", "officina-volkswagen-pinerolo.html", "revisione-auto-pinerolo.html",
-               "usato.html", "promozioni.html", "contatti.html", "news.html", "news-revisione.html",
+               "usato.html", "promozioni.html", "contatti.html", "news.html", "news-gomme-nuove-davanti-o-dietro.html", "news-revisione.html",
                "news-gomme-invernali.html", "privacy.html"]
 righe = "".join(f"  <url><loc>{SITO if u == 'index.html' else SITO + u}</loc></url>\n" for u in URL_SITEMAP)
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + righe + "</urlset>\n", encoding="utf-8")
