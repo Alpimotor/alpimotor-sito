@@ -327,11 +327,49 @@ pagine["promozioni.html"] = head("Promozioni Service | Alpimotor","Le promozioni
 </div></section>
 {CTA}''' + FOOT
 
-pagine["usato.html"] = head("Auto usate garantite a Pinerolo | Alpimotor","Auto usate multimarca garantite e controllate in officina, ad Alpimotor a San Secondo di Pinerolo (TO), a pochi minuti da Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + f'''
+# Vetrina usato: le auto sono elencate in usato.json (si aggiorna a mano, vedi README).
+# Niente lettura automatica di AutoScout24: le sue condizioni vietano la consultazione automatizzata.
+from html import escape as _e
+def _num(n): return f"{int(n):,}".replace(",", ".")
+def vetrina_usato():
+    try:
+        dati = json.loads((pathlib.Path(__file__).parent / "usato.json").read_text(encoding="utf-8"))
+        auto = dati.get("auto", [])
+    except Exception as err:
+        print("usato.json non leggibile, mostro solo il link ad AutoScout24:", err)
+        auto = []
+    if not auto:
+        return ""
+    schede = []
+    for a in auto:
+        nome = _e(f'{a.get("marca","")} {a.get("modello","")}'.strip())
+        foto = (f'<img src="{_e(a["foto"])}" alt="{nome} usata in vendita da Alpimotor" loading="lazy" width="640" height="480">'
+                if a.get("foto") else f'<div class="senza-foto">{ICONE["auto"]}<span>Foto su AutoScout24</span></div>')
+        dati_auto = " · ".join(_e(x) for x in [a.get("immatricolazione",""), (_num(a["km"]) + " km") if a.get("km") not in (None, "") else "", a.get("alimentazione",""), a.get("cambio","")] if x)
+        prezzo = f'€ {_num(a["prezzo"])}' if a.get("prezzo") else "Prezzo su richiesta"
+        link = _e(a.get("annuncio") or AUTOSCOUT)
+        schede.append(f'''<li class="auto"><a href="{link}" target="_blank" rel="noopener">
+      <div class="foto">{foto}</div>
+      <div class="info"><h3>{nome}</h3><p class="versione">{_e(a.get("versione",""))}</p><p class="dati">{dati_auto}</p>
+      <p class="prezzo">{prezzo}</p><span class="vai">Vedi l'annuncio</span></div></a></li>''')
+    schede.append(f'''<li class="auto tutte"><a href="{AUTOSCOUT}" target="_blank" rel="noopener"><div class="info"><h3>Tutte le nostre auto</h3><p>Foto, dotazioni e dettagli completi sulla nostra vetrina AutoScout24.</p><span class="vai">Apri la vetrina</span></div></a></li>''')
+    return f'''
+<section class="band grigio" id="disponibili"><div class="wrap">
+  <div class="vetrina-testa">
+    <div><h2>Le auto disponibili ora</h2><p>{len(auto)} vetture pronte in salone. Tocca una scheda per vedere l'annuncio completo.</p></div>
+    <div class="frecce"><button type="button" class="freccia" data-dir="-1" aria-label="Auto precedenti">&#8249;</button><button type="button" class="freccia" data-dir="1" aria-label="Auto successive">&#8250;</button></div>
+  </div>
+  <ul class="carosello" aria-label="Auto usate disponibili">
+    {"".join(schede)}
+  </ul>
+  <p class="nota-prezzi">Prezzi e disponibilità possono cambiare: chiamaci al <a href="tel:{TEL_LINK}" class="nowrap">{TEL}</a> per la conferma.</p>
+</div></section>'''
+
+pagine["usato.html"] = head("Auto usate garantite a Pinerolo | Alpimotor","Auto usate multimarca garantite e controllate in officina, ad Alpimotor a San Secondo di Pinerolo (TO), a pochi minuti da Pinerolo. Permuta e finanziamento.","usato.html") + testata("Auto usate garantite","Usato multimarca selezionato, verificato dai tecnici della nostra officina autorizzata Volkswagen.") + vetrina_usato() + f'''
 <section class="band"><div class="wrap due" style="align-items:start">
   <div class="fisso">
-    <h2>Le vetture disponibili</h2>
-    <p>Il nostro parco usato si rinnova ogni settimana. Tutte le vetture disponibili, con fotografie, caratteristiche e prezzo, sono pubblicate sulla nostra vetrina AutoScout24.</p>
+    <h2>Ogni auto, controllata prima della consegna</h2>
+    <p>Il nostro parco usato si rinnova ogni settimana. Tutte le vetture disponibili, con fotografie, caratteristiche e prezzo, sono pubblicate anche sulla nostra vetrina AutoScout24.</p>
     <div class="btns"><a class="btn primario" href="{AUTOSCOUT}" target="_blank" rel="noopener">Vedi tutte le auto su AutoScout24</a></div>
     <div class="btns"><a class="btn vuoto" href="tel:{TEL_LINK}">Chiama {TEL}</a><a class="btn vuoto" href="contatti.html#prenota">Fissa un appuntamento</a></div>
   </div>

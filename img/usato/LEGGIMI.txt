@@ -1,0 +1,2 @@
+Foto delle auto usate (una per auto, orizzontale 4:3, circa 1200x900, formato .webp o .jpg).
+Il nome del file va scritto nel campo "foto" di usato.json, ad esempio img/usato/tiguan-grigia.webp
