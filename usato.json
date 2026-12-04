@@ -3,42 +3,38 @@
   "aggiornato": "2026-12-04",
   "auto": [
     {
-      "marca": "Volkswagen", "modello": "Tiguan",
-      "versione": "2.0 TDI R-Line 4Motion 200 CV DSG",
-      "immatricolazione": "03/2022", "km": 108000, "prezzo": 28600,
-      "alimentazione": "Diesel", "cambio": "Automatico",
-      "foto": "",
-      "annuncio": "https://www.autoscout24.it/annunci/volkswagen-tiguan-tiguan-2-0-tdi-r-line-4motion-200cv-dsg-diesel-grigio-cat_ma74mo19063-b4f9663d-854b-43e2-bd2b-b8e0a3fc30f7"
-    },
-    {
-      "marca": "Volkswagen", "modello": "T-Roc",
+      "marca": "Volkswagen",
+      "modello": "T-Roc",
       "versione": "1.0 TSI R-Line 115 CV",
-      "immatricolazione": "11/2024", "km": 12096, "prezzo": 26200,
-      "alimentazione": "Benzina", "cambio": "Manuale",
+      "immatricolazione": "11/2024",
+      "km": 12096,
+      "prezzo": 26200,
+      "alimentazione": "Benzina",
+      "cambio": "Manuale",
       "foto": "",
       "annuncio": "https://www.autoscout24.it/annunci/volkswagen-t-roc-t-roc-1-0-tsi-r-line-115cv-benzina-nero-cat_ma74mo74667-6edee5b0-544e-4146-acc5-699618180eb5"
     },
     {
-      "marca": "Volkswagen", "modello": "ID.3",
+      "marca": "Volkswagen",
+      "modello": "ID.3",
       "versione": "58 kWh Pro Performance",
-      "immatricolazione": "04/2023", "km": 51000, "prezzo": 23700,
-      "alimentazione": "Elettrica", "cambio": "Automatico",
-      "foto": "",
-      "annuncio": "https://www.autoscout24.it/annunci/volkswagen-id-3-id-3-58-kwh-pro-performance-elettrica-nero-cat_ma74mo75602-898dddea-f1b1-46c5-9707-5ade4a1834b0"
-    },
-    {
-      "marca": "Volkswagen", "modello": "ID.3",
-      "versione": "58 kWh Pro Performance",
-      "immatricolazione": "06/2022", "km": 77000, "prezzo": 21000,
-      "alimentazione": "Elettrica", "cambio": "Automatico",
+      "immatricolazione": "06/2022",
+      "km": 77000,
+      "prezzo": 21000,
+      "alimentazione": "Elettrica",
+      "cambio": "Automatico",
       "foto": "",
       "annuncio": "https://www.autoscout24.it/annunci/volkswagen-id-3-id-3-58-kwh-pro-performance-elettrica-rosso-cat_ma74mo75602-ad020642-8e23-45f6-b3f1-42b0a9529a56"
     },
     {
-      "marca": "Volkswagen", "modello": "T-Cross",
+      "marca": "Volkswagen",
+      "modello": "T-Cross",
       "versione": "1.0 TSI R-Line 115 CV",
-      "immatricolazione": "06/2020", "km": 76000, "prezzo": 16900,
-      "alimentazione": "Benzina", "cambio": "Manuale",
+      "immatricolazione": "06/2020",
+      "km": 76000,
+      "prezzo": 16900,
+      "alimentazione": "Benzina",
+      "cambio": "Manuale",
       "foto": "",
       "annuncio": "https://www.autoscout24.it/annunci/volkswagen-t-cross-t-cross-2020-1-0-tsi-r-line-115cv-benzina-bianco-cat_ma74mo75194-6edbfeea-31aa-435e-ab94-f000f27a7656"
     }
