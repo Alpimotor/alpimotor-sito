@@ -220,3 +220,10 @@ footer.site .legale{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);
 .carosello .tutte .vai{color:#fff;margin-top:1rem}
 .nota-prezzi{color:var(--testo-2);font-size:.88rem;margin-top:.6rem}
 @media(max-width:600px){.frecce{display:none}}
+
+/* articoli: riquadro "in breve" e note */
+.articolo .riquadro{background:var(--soft);border-left:4px solid var(--notte);border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.6rem 0}
+.articolo .riquadro h3{margin-top:0}
+.articolo .riquadro .btns{margin-top:1rem}
+.articolo .nota-fonti{font-size:.85rem;color:var(--testo-2);margin-top:1.6rem}
+.articolo ul+p{margin-top:.9em}
