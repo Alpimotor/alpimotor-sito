@@ -15,6 +15,17 @@ MAPS = "https://www.google.com/maps/search/?api=1&query=Alpimotor+Via+Val+Pellic
 SITO = "https://alpimotor.it/"
 TODO = lambda t: f'<mark class="todo">{t}</mark>'
 
+# Dati societari obbligatori sul sito (art. 2250 c.c. e art. 35 DPR 633/72), mostrati nel footer.
+# Quelli con TODO vanno presi dalla visura camerale e inseriti al posto del segnaposto.
+PIVA = "05564840014"
+SEDE_LEGALE = f"{INDIRIZZO}, {CITTA}"   # da confermare: sede legale = sede operativa?
+CF_RI = TODO("C.F. / n. Registro Imprese")
+REA = TODO("REA TO-…")
+CAPITALE = TODO("Capitale sociale € … i.v.")
+SOCIO_UNICO = ""                         # se la visura dice "socio unico" scrivere: " &middot; Società con socio unico"
+PEC = TODO("PEC")
+AGGIORNATA = "10 dicembre 2026"           # data dell'informativa privacy
+
 MENU = [("index.html","Home"),("servizi.html","Servizi"),("promozioni.html","Promozioni"),
         ("usato.html","Usato"),("news.html","News"),("contatti.html","Contatti")]
 
@@ -98,9 +109,10 @@ FOOT = f'''</main>
   </div>
   <div>
     <h3>Pagine</h3>
-    <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="officina-volkswagen-pinerolo.html">Officina Volkswagen</a></li><li><a href="revisione-auto-pinerolo.html">Revisioni</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+    <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in MENU)}<li><a href="officina-volkswagen-pinerolo.html">Officina Volkswagen</a></li><li><a href="revisione-auto-pinerolo.html">Revisioni</a></li><li><a href="privacy.html">Privacy e cookie</a></li></ul>
   </div>
-  <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; P.IVA IT05564840014 &middot; Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
+  <p class="legale">&copy; <span class="anno">2026</span> Alpimotor S.r.l. &middot; Sede legale {SEDE_LEGALE} &middot; P.IVA {PIVA} &middot; C.F. e iscrizione Registro Imprese di Torino {CF_RI} &middot; {REA} &middot; {CAPITALE}{SOCIO_UNICO} &middot; PEC {PEC}<br>
+  Questo sito non usa cookie: <a href="privacy.html">privacy e cookie</a>. Volkswagen e i relativi marchi appartengono a Volkswagen AG.</p>
 </div></footer>
 <script src="js/main.js"></script>
 </body>
@@ -593,16 +605,37 @@ pagine["contatti.html"] = head("Contatti e prenotazioni | Alpimotor","Telefono, 
 </div></section>
 ''' + FOOT
 
-pagine["privacy.html"] = head("Privacy | Alpimotor","Informativa privacy del sito Alpimotor.","", url="privacy.html") + testata("Informativa privacy","Come trattiamo i dati di chi visita il sito.") + f'''
+pagine["privacy.html"] = head("Privacy e cookie | Alpimotor","Informativa privacy e cookie del sito Alpimotor: quali dati trattiamo, perché e quali sono i tuoi diritti.","", url="privacy.html") + testata("Privacy e cookie","Quali dati trattiamo quando visiti il sito o ci contatti, e perché.") + f'''
 <section class="band"><div class="wrap"><div class="articolo">
-  <p>Titolare del trattamento: Alpimotor S.r.l., {INDIRIZZO}, {CITTA}, P.IVA IT05564840014, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-  <h2>Cookie</h2>
-  <p>Questo sito non usa cookie di profilazione né strumenti di statistica di terze parti. I caratteri sono ospitati sul sito stesso, senza collegamenti a servizi esterni.</p>
-  <h2>Richieste di prenotazione</h2>
-  <p>Il modulo di prenotazione non salva nulla sul sito: prepara una email che invii tu dal tuo programma di posta. I dati che ci mandi (nome, telefono, auto e targa) li usiamo solo per rispondere e fissare l'appuntamento, e li conserviamo per il tempo necessario a gestire la richiesta e il servizio.</p>
+  <p class="piccolo">Informativa ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR). Aggiornata al {AGGIORNATA}.</p>
+
+  <h2>Chi tratta i dati</h2>
+  <p>Il titolare del trattamento è <strong>Alpimotor S.r.l.</strong>, {SEDE_LEGALE}, P.IVA {PIVA}. Per qualsiasi domanda sulla privacy puoi scrivere a <a href="mailto:{EMAIL}">{EMAIL}</a> o chiamare il <a href="tel:{TEL_LINK}">{TEL}</a>.</p>
+
+  <h2>Cookie: questo sito non ne usa</h2>
+  <p>Il sito <strong>non installa cookie</strong> sul tuo dispositivo: né di profilazione, né di statistica, né tecnici. Non usiamo Google Analytics, pixel di Facebook o altri strumenti di tracciamento. Per questo non trovi il banner dei cookie: secondo le <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876" rel="noopener">Linee guida del Garante del 10 giugno 2021</a> il banner serve solo quando si usano cookie o strumenti che richiedono il consenso.</p>
+  <p>Caratteri, immagini e video sono caricati dal sito stesso, senza collegamenti a servizi esterni (niente Google Fonts, video YouTube o mappe incorporate).</p>
+
+  <h2>Dati di navigazione</h2>
+  <p>Il sito è ospitato da <strong>GitHub, Inc.</strong> (88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA) con il servizio GitHub Pages. Come ogni server web, quando apri una pagina GitHub registra l'<strong>indirizzo IP</strong> del tuo dispositivo per ragioni di sicurezza e per proteggere il servizio da abusi. Noi non riceviamo questi dati e non li usiamo per identificarti.</p>
+  <p>Base giuridica: il legittimo interesse a tenere online un sito sicuro (art. 6.1.f GDPR). GitHub tratta questi dati negli Stati Uniti e aderisce all'EU-U.S. Data Privacy Framework, riconosciuto dalla Commissione europea come garanzia adeguata (art. 45 GDPR). Dettagli nell'<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa di GitHub</a>.</p>
+
+  <h2>Richieste di appuntamento, email, telefono e WhatsApp</h2>
+  <p>Il modulo di prenotazione non salva nulla sul sito: prepara una email che invii tu dal tuo programma di posta. Quando ci scrivi, ci chiami o ci contatti su WhatsApp, usiamo i dati che ci dai (nome, telefono, email, auto e targa, messaggio) per:</p>
+  <ul>
+    <li>rispondere alla richiesta e fissare l'appuntamento;</li>
+    <li>preparare il preventivo e svolgere il servizio richiesto (officina, revisione, vendita).</li>
+  </ul>
+  <p>Base giuridica: misure precontrattuali ed esecuzione del contratto richiesti da te (art. 6.1.b GDPR). Darci i dati è facoltativo, ma senza non possiamo risponderti. Non li usiamo per pubblicità o newsletter senza il tuo consenso e non li cediamo a nessuno.</p>
+  <p><strong>Per quanto tempo:</strong> le richieste che non diventano un lavoro le cancelliamo entro 12 mesi. Se diventano un servizio, i dati restano nella pratica cliente e i documenti fiscali li conserviamo per 10 anni, come prevede la legge (art. 2220 c.c.).</p>
+  <p><strong>Chi li vede:</strong> il personale Alpimotor che segue la richiesta e i fornitori che ci aiutano a gestirla come responsabili del trattamento, per esempio il servizio di posta elettronica (Aruba S.p.A.). Se ci scrivi su WhatsApp vale anche l'informativa di WhatsApp. Per garanzie e campagne di richiamo i dati necessari possono essere comunicati al costruttore (Volkswagen Group Italia S.p.A.); per la revisione i dati del veicolo sono trasmessi alla Motorizzazione, come prevede la legge.</p>
+
+  <h2>Link ad altri siti</h2>
+  <p>Nel sito ci sono semplici link a Google Maps, Facebook, Instagram, WhatsApp, AutoScout24 e Volkswagen. Nessuno di questi servizi viene caricato finché non clicchi il link: da quel momento vale l'informativa del sito che apri.</p>
+
   <h2>I tuoi diritti</h2>
-  <p>Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati scrivendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.</p>
-  <p class="piccolo">{TODO("Testo da far verificare al consulente privacy")}</p>
+  <p>In ogni momento puoi chiederci di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, riceverli in un formato leggibile (portabilità) o opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Basta scrivere a <a href="mailto:{EMAIL}">{EMAIL}</a>: rispondiamo entro un mese. Non prendiamo decisioni automatizzate sulle persone.</p>
+  <p>Se pensi che i tuoi dati siano trattati in modo scorretto puoi presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 </div></div></section>
 ''' + FOOT
 
