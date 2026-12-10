@@ -1,7 +1,31 @@
 {
   "_istruzioni": "Elenco delle auto usate mostrate su usato.html. Per aggiungere un'auto copia un blocco tra { } e cambia i dati; per toglierla cancella il blocco (attenzione alle virgole). 'foto' è facoltativa: carica la foto in img/usato/ e scrivi qui il nome del file. 'annuncio' è il link all'annuncio su AutoScout24.",
-  "aggiornato": "2026-12-04",
+  "aggiornato": "2026-12-10",
   "auto": [
+    {
+      "marca": "Porsche",
+      "modello": "Macan",
+      "versione": "2.0 T 265 CV PDK",
+      "immatricolazione": "11/2022",
+      "km": 71500,
+      "prezzo": 64000,
+      "alimentazione": "Benzina",
+      "cambio": "Automatico",
+      "foto": "",
+      "annuncio": "https://www.autoscout24.it/annunci/porsche-macan-macan-i-2022-2-0-t-265cv-pdk-benzina-nero-cat_ma57mo20311-7ffffd59-80e5-47fe-a488-90ca453c36ec"
+    },
+    {
+      "marca": "Audi",
+      "modello": "Q5",
+      "versione": "40 2.0 TDI mild hybrid S line quattro S tronic 204 CV",
+      "immatricolazione": "08/2022",
+      "km": 131000,
+      "prezzo": 29900,
+      "alimentazione": "Diesel mild hybrid",
+      "cambio": "Automatico",
+      "foto": "",
+      "annuncio": "https://www.autoscout24.it/annunci/audi-q5-q5-ii-2020-40-2-0-tdi-mhev-12v-s-line-quattro-s-tronic-elettrica-diesel-cat_ma9mo19155-7dc41c6f-2061-4581-8c87-57a065559446"
+    },
     {
       "marca": "Volkswagen",
       "modello": "T-Roc",
